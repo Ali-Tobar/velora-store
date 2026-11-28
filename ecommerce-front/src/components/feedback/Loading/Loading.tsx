@@ -1,20 +1,41 @@
 import type { TLoading } from "@customTypes/shared.types";
+import {
+  CategorySkeleton,
+  ProductSkeleton,
+  CartSkeleton,
+} from "../skeletons";
+import LottieHandler from "../LottieHandler/LottieHandler";
+
+const skeletonsTypes = {
+  category: CategorySkeleton,
+  product: ProductSkeleton,
+  cart: CartSkeleton,
+};
+
+type TLoadingType = keyof typeof skeletonsTypes;
 
 type LoadingProps = {
   status: TLoading;
   error: null | string;
   children: React.ReactNode;
+  type?: TLoadingType;
 };
 
-// Show the right message for each request status.
-const Loading = ({ status, error, children }: LoadingProps) => {
+// Show the right skeleton or styled message for each request status.
+const Loading = ({
+  status,
+  error,
+  children,
+  type = "category",
+}: LoadingProps) => {
+  const Component = skeletonsTypes[type];
+
   if (status === "pending") {
-    // Wait until the request is finished.
-    return <p>Loading please wait</p>;
+    return <Component />;
   }
+
   if (status === "failed") {
-    // Show the error returned by the request.
-    return <p>{error}</p>;
+    return <LottieHandler type="error" message={error ?? undefined} />;
   }
 
   // Show the page content when there is no error.

@@ -1,13 +1,13 @@
 import { Heading } from "@components/common";
 import { CartItemList, CartSubtotalPrice } from "@components/ecommerce";
-import { Loading } from "@components/feedback";
+import { Loading, LottieHandler } from "@components/feedback";
 import useCart from "@hooks/useCart";
 const Cart = () => {
   const {loading, error, products, changeQuantityHandler, removeItemHandler } = useCart();
   return (
     <>
       <Heading title="Your Cart" />
-      <Loading status={loading} error={error}>
+      <Loading status={loading} error={error} type="cart">
         {products.length ? (
           <>
             <CartItemList
@@ -18,7 +18,7 @@ const Cart = () => {
             <CartSubtotalPrice products={products} />
           </>
         ) : (
-          "Your Cart is empty"
+          <LottieHandler type="empty" message="Your cart is empty" />
         )}
       </Loading>
     </>

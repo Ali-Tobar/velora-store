@@ -1,0 +1,29 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+  width: 100%;
+}
+
+.lottieAnimation {
+  width: 300px;
+  max-width: 100%;
+}
+
+.message {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--velora-text-secondary, #4b5563);
+  margin-top: 24px;
+  text-align: center;
+}
+
+.errorMessage {
+  font-size: 19px;
+  font-weight: 600;
+  color: #dc2626;
+  margin-top: 14px;
+  text-align: center;
+}

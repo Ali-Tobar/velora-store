@@ -1,5 +1,6 @@
 import type { Key, ReactNode } from "react";
 import { Col, Row } from "react-bootstrap";
+import { LottieHandler } from "@components/feedback";
 
 // These props let the grid display different kinds of records.
 type GridListProps<T> = {
@@ -23,7 +24,7 @@ const GridList = <T,>({
       {/* Show a message when there are no records. */}
       {records.length === 0 ? (
         <Col xs={12} className="text-center">
-          {emptyMessage}
+          <LottieHandler type="empty" message={emptyMessage} />
         </Col>
       ) : (
         /* Put each record in its own grid column. */

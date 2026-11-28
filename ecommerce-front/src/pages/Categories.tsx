@@ -10,7 +10,7 @@ const Categories = () => {
     <Container>
       <Heading title="Categories" />
       {/* Show loading and error messages before the category list. */}
-      <Loading error={error} status={loading}>
+      <Loading error={error} status={loading} type="category">
         <GridList
           records={records}
           keyExtractor={(record) => record.id ?? record.prefix}

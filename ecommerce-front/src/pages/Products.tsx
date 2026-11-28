@@ -9,7 +9,7 @@ const {prefix,error,loading,productFullInfo} = useProducts()
   return (
     <Container>
       <Heading title={`${prefix} Products`} />
-      <Loading error={error} status={loading}>
+      <Loading error={error} status={loading} type="product">
         <GridList
           records={productFullInfo}
           keyExtractor={(record) => record.id}

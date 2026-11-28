@@ -9,7 +9,7 @@ const Wishlist = () => {
   return (
     <>
       <Heading title="Your Wishlist" />
-      <Loading status={loading} error={error}>
+      <Loading status={loading} error={error} type="product">
         {/* Use each product ID as a stable key in the list. */}
         <GridList<TProduct>
           records={records}

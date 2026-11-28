@@ -1,9 +1,10 @@
-import { lazy } from "react";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-// layouts
-// import MainLayout from "@layouts/MainLayout/MainLayout";
+import { PageSuspenseFallback } from "@components/feedback";
+
+// layouts and lazy loading
 const MainLayout = lazy(() => import("@layouts/MainLayout/MainLayout"));
+
 // pages and lazy loading
 const Home = lazy(() => import("@pages/Home"));
 const Categories = lazy(() => import("@pages/Categories"));
@@ -13,13 +14,15 @@ const Login = lazy(() => import("@pages/Login"));
 const Register = lazy(() => import("@pages/Register"));
 const Cart = lazy(() => import("@pages/Cart"));
 const Wishlist = lazy(() => import("@pages/Wishlist"));
-//page Error
+
+// page Error
 import Error from "@pages/Error";
+
 const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <Suspense fallback="Loading please wait...">
+      <Suspense fallback={<PageSuspenseFallback />}>
         <MainLayout />
       </Suspense>
     ),
@@ -28,7 +31,7 @@ const router = createBrowserRouter([
       {
         index: true,
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <Home />
           </Suspense>
         ),
@@ -36,7 +39,7 @@ const router = createBrowserRouter([
       {
         path: "/Cart",
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <Cart />
           </Suspense>
         ),
@@ -44,7 +47,7 @@ const router = createBrowserRouter([
       {
         path: "categories",
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <Categories />
           </Suspense>
         ),
@@ -52,7 +55,7 @@ const router = createBrowserRouter([
       {
         path: "/wishlist",
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <Wishlist />
           </Suspense>
         ),
@@ -60,7 +63,7 @@ const router = createBrowserRouter([
       {
         path: "products/:prefix",
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <Products />
           </Suspense>
         ),
@@ -81,7 +84,7 @@ const router = createBrowserRouter([
       {
         path: "about-us",
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <AboutUs />
           </Suspense>
         ),
@@ -89,7 +92,7 @@ const router = createBrowserRouter([
       {
         path: "login",
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <Login />
           </Suspense>
         ),
@@ -97,7 +100,7 @@ const router = createBrowserRouter([
       {
         path: "register",
         element: (
-          <Suspense fallback="Loading please wait...">
+          <Suspense fallback={<PageSuspenseFallback />}>
             <Register />
           </Suspense>
         ),
