@@ -7,13 +7,15 @@
       "@assets/*": ["src/assets/*"],
       "@components/*": ["src/components/*"],
       "@customTypes/*": ["src/types/*"],
+      "@forms/*": ["src/components/forms/*"],
       "@hooks/*": ["src/hooks/*"],
       "@layouts/*": ["src/layouts/*"],
       "@pages/*": ["src/pages/*"],
       "@routes/*": ["src/routes/*"],
       "@store/*": ["src/store/*"],
       "@styles/*": ["src/styles/*"],
-      "@utilities/*": ["src/utilities/*"]
+      "@utilities/*": ["src/utilities/*"],
+      "@validations/*": ["src/validations/*"]
     },
     "target": "es2023",
     "lib": ["ES2023", "DOM"],

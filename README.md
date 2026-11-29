@@ -17,6 +17,11 @@ velora-store
 │  ├─ README.md
 │  ├─ src
 │  │  ├─ assets
+│  │  │  ├─ lottieFiles
+│  │  │  │  ├─ empty.json
+│  │  │  │  ├─ error.json
+│  │  │  │  ├─ loading.json
+│  │  │  │  └─ notFound.json
 │  │  │  └─ svg
 │  │  │     ├─ cart.svg
 │  │  │     ├─ like-fill.svg
@@ -61,10 +66,27 @@ velora-store
 │  │  │  │     └─ styles.module.css
 │  │  │  ├─ feedback
 │  │  │  │  ├─ index.ts
-│  │  │  │  └─ Loading
-│  │  │  │     └─ Loading.tsx
+│  │  │  │  ├─ Loading
+│  │  │  │  │  ├─ Loading.tsx
+│  │  │  │  │  └─ styles.module.css
+│  │  │  │  ├─ LottieHandler
+│  │  │  │  │  ├─ LottieHandler.tsx
+│  │  │  │  │  └─ styles.module.css
+│  │  │  │  ├─ PageSuspenseFallback
+│  │  │  │  │  ├─ PageSuspenseFallback.tsx
+│  │  │  │  │  └─ styles.module.css
+│  │  │  │  └─ skeletons
+│  │  │  │     ├─ CartSkeleton.tsx
+│  │  │  │     ├─ CategorySkeleton.tsx
+│  │  │  │     ├─ index.ts
+│  │  │  │     └─ ProductSkeleton.tsx
 │  │  │  └─ forms
 │  │  ├─ hooks
+│  │  │  ├─ index.ts
+│  │  │  ├─ useCart.ts
+│  │  │  ├─ useCategories.ts
+│  │  │  ├─ useProducts.ts
+│  │  │  └─ useWishlist.ts
 │  │  ├─ layouts
 │  │  │  ├─ index.ts
 │  │  │  ├─ MainLayout
@@ -112,10 +134,14 @@ velora-store
 │  │  ├─ styles
 │  │  │  └─ global.css
 │  │  ├─ types
-│  │  │  ├─ category.ts
-│  │  │  ├─ product.ts
-│  │  │  └─ shared.ts
+│  │  │  ├─ category.types.ts
+│  │  │  ├─ guards.ts
+│  │  │  ├─ index.ts
+│  │  │  ├─ product.types.ts
+│  │  │  └─ shared.types.ts
 │  │  └─ utilities
+│  │     ├─ axiosErrorHandler.ts
+│  │     └─ index.ts
 │  ├─ tsconfig.app.json
 │  ├─ tsconfig.json
 │  ├─ tsconfig.node.json
