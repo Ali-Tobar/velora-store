@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Velora Header Styles (Single-Row Modern Sticky Header)
+   Velora Header Styles (Single-Row Desktop & Clean Mobile Drawer)
    ========================================================================== */
 
 .header {
   position: sticky;
   top: 0;
   z-index: 1020;
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--velora-border);
@@ -24,16 +24,17 @@
   justify-content: space-between;
 }
 
-/* Brand Logo */
+/* Left: Brand Logo */
 .brandLink {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
   color: var(--velora-dark) !important;
-  font-weight: 800;
+  font-family: var(--velora-font-heading);
+  font-weight: 600;
   font-size: 1.45rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   padding: 0 !important;
   margin-right: 1.5rem;
   transition: var(--velora-transition);
@@ -41,7 +42,6 @@
 
 .brandLink:hover {
   opacity: 0.9;
-  transform: scale(1.01);
 }
 
 .brandLogoBox {
@@ -57,111 +57,103 @@
   color: var(--velora-dark);
 }
 
-.brandDot {
-  color: var(--velora-accent);
-  font-size: 1.6rem;
-  line-height: 1;
-}
-
-/* Main Navigation Links (Center) */
+/* Center: Main Navigation Links */
 .mainNav {
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 auto 0 0;
+  margin: 0 auto;
 }
 
 .navLink {
   color: var(--velora-text-secondary) !important;
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   padding: 8px 16px !important;
-  border-radius: var(--velora-radius-full);
+  border-radius: var(--velora-radius-sm);
   text-decoration: none;
   transition: var(--velora-transition);
-  position: relative;
 }
 
 .navLink:hover {
-  color: var(--velora-text-main) !important;
-  background-color: var(--velora-surface-subtle);
+  color: var(--velora-dark) !important;
+  background-color: var(--velora-bg);
 }
 
-/* Active Link Styling */
 .navLink:global(.active) {
   color: var(--velora-dark) !important;
-  font-weight: 700;
-  background-color: var(--velora-surface-subtle);
+  font-weight: 600;
+  background-color: var(--velora-bg);
 }
 
-/* Right Navigation Group (Auth + Basket) */
+/* Right: Auth & Basket Cluster */
 .rightNavGroup {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .authNav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .authLink {
   color: var(--velora-text-secondary) !important;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.9rem;
-  padding: 7px 14px !important;
-  border-radius: var(--velora-radius-md);
+  padding: 8px 16px !important;
+  border-radius: var(--velora-radius-sm);
+  line-height: 1.25;
   transition: var(--velora-transition);
 }
 
 .authLink:hover {
   color: var(--velora-dark) !important;
-  background-color: var(--velora-surface-subtle);
+  background-color: var(--velora-bg);
 }
 
 .registerLink {
-  color: var(--velora-dark) !important;
-  font-weight: 600;
+  background-color: var(--velora-dark) !important;
+  color: #ffffff !important;
+  font-weight: 500;
   font-size: 0.9rem;
-  padding: 7px 16px !important;
-  border-radius: var(--velora-radius-full);
-  border: 1px solid var(--velora-border) !important;
-  background-color: #ffffff;
-  box-shadow: var(--velora-shadow-xs);
+  padding: 8px 18px !important;
+  border-radius: var(--velora-radius-sm);
+  line-height: 1.25;
   transition: var(--velora-transition);
 }
 
 .registerLink:hover {
-  border-color: var(--velora-dark) !important;
-  background-color: var(--velora-surface-subtle);
+  background-color: var(--velora-dark-hover) !important;
+  color: #ffffff !important;
   transform: translateY(-1px);
 }
 
 .accountDropdown :global(.dropdown-toggle) {
   max-width: 240px;
   overflow: hidden;
-  color: var(--velora-text-main) !important;
+  color: var(--velora-dark) !important;
   font-size: 0.9rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
   padding: 8px 12px !important;
-  border-radius: var(--velora-radius-md);
+  border-radius: var(--velora-radius-sm);
   transition: var(--velora-transition);
 }
 
 .accountDropdown :global(.dropdown-toggle:hover),
 .accountDropdown :global(.dropdown-toggle:focus) {
-  background-color: var(--velora-surface-subtle);
+  background-color: var(--velora-bg);
 }
 
 .accountDropdown :global(.dropdown-menu) {
   min-width: 190px;
   margin-top: 8px;
   padding: 6px;
-  border: 1px solid var(--velora-border-light);
+  border: 1px solid var(--velora-border);
   border-radius: var(--velora-radius-md);
   box-shadow: var(--velora-shadow-lg);
 }
@@ -178,23 +170,17 @@
 .accountDropdown :global(.dropdown-item:focus),
 .accountDropdown :global(.dropdown-item.active) {
   color: var(--velora-dark);
-  background-color: var(--velora-surface-subtle);
+  background-color: var(--velora-bg);
 }
 
 .accountDropdown :global(.dropdown-divider) {
-  border-color: var(--velora-border-light);
-}
-
-.basketWrapper {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  border-color: var(--velora-border);
 }
 
 .navToggle {
   border: 1px solid var(--velora-border) !important;
   padding: 6px 10px !important;
-  border-radius: var(--velora-radius-md) !important;
+  border-radius: var(--velora-radius-sm) !important;
 }
 
 .navToggle:focus {
@@ -202,12 +188,13 @@
   border-color: var(--velora-dark) !important;
 }
 
+/* Mobile & Tablet Collapsed Menu (< 992px) */
 @media (max-width: 991.98px) {
   .navCollapse {
-    padding-top: 16px;
-    padding-bottom: 12px;
-    border-top: 1px solid var(--velora-border-light);
     margin-top: 12px;
+    padding-top: 14px;
+    padding-bottom: 6px;
+    border-top: 1px solid var(--velora-border);
   }
 
   .mainNav {
@@ -215,30 +202,40 @@
     align-items: flex-start;
     gap: 4px;
     width: 100%;
-    margin-bottom: 14px;
+    margin: 0;
   }
 
   .navLink {
     width: 100%;
     padding: 10px 14px !important;
+    border-radius: var(--velora-radius-sm);
+    text-align: left;
   }
 
   .rightNavGroup {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
     width: 100%;
-    padding-top: 12px;
-    border-top: 1px solid var(--velora-border-light);
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--velora-border);
   }
 
   .authNav {
-    width: 100%;
-    gap: 8px;
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: auto;
   }
 
   .accountDropdown {
-    width: 100%;
+    width: auto;
   }
 
   .accountDropdown :global(.dropdown-toggle) {
@@ -246,11 +243,6 @@
   }
 
   .accountDropdown :global(.dropdown-menu) {
-    width: 100%;
     margin-top: 4px;
-  }
-
-  .registerLink {
-    text-align: center;
   }
 }

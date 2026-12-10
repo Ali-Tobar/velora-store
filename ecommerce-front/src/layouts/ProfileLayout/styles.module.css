@@ -1,0 +1,122 @@
+/* ==========================================================================
+   ProfileLayout Sidebar & Shell Styles
+   ========================================================================== */
+
+.profileShell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.sidebarWrap {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.contentWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .profileShell {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .sidebarWrap {
+    width: 260px;
+  }
+}
+
+.sidebarCard {
+  background-color: var(--velora-surface);
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-lg);
+  padding: 20px;
+  box-shadow: var(--velora-shadow-md);
+}
+
+.userHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--velora-border);
+}
+
+.avatarCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--velora-radius-full);
+  background-color: #f4f4f5;
+  color: var(--velora-dark);
+  font-family: var(--velora-font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.userMeta {
+  min-width: 0;
+}
+
+.userName {
+  margin: 0;
+  font-family: var(--velora-font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--velora-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userEmail {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--velora-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--velora-radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--velora-text-secondary);
+  transition: var(--velora-transition);
+  text-decoration: none;
+}
+
+.navPill:hover {
+  background-color: var(--velora-bg);
+  color: var(--velora-dark);
+}
+
+.navPillActive {
+  background-color: var(--velora-dark);
+  color: #ffffff !important;
+}
+
+.navPillActive:hover {
+  background-color: var(--velora-dark-hover);
+  color: #ffffff !important;
+}

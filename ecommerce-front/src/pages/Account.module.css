@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Account Info Page Styles
+   ========================================================================== */
+
+.accountPage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pageSubtitle {
+  margin: -16px 0 20px;
+  font-size: 0.925rem;
+  color: var(--velora-text-muted);
+}
+
+.profileCard {
+  background-color: var(--velora-surface);
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-lg);
+  padding: 28px;
+  box-shadow: var(--velora-shadow-md);
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--velora-border-light);
+}
+
+.identityGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatarBadge {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--velora-radius-full);
+  background-color: #f4f4f5;
+  color: var(--velora-dark);
+  font-family: var(--velora-font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fullName {
+  margin: 0 0 2px;
+  font-family: var(--velora-font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--velora-dark);
+}
+
+.emailSubtext {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--velora-text-muted);
+}
+
+.memberBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--velora-radius-full);
+  background-color: var(--velora-accent-subtle);
+  border: 1px solid var(--velora-accent-border);
+  color: var(--velora-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.fieldTile {
+  background-color: var(--velora-bg);
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-md);
+  padding: 16px 20px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--velora-text-muted);
+  margin-bottom: 6px;
+}
+
+.fieldValue {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--velora-dark);
+  word-break: break-word;
+}
+
+@media (max-width: 576px) {
+  .profileCard {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,306 @@
+/* ==========================================================================
+   My Orders Page & Product Details Modal Styles
+   ========================================================================== */
+
+.ordersHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ordersHeader > h2 {
+  flex: 1;
+}
+
+.orderCountBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--velora-radius-full);
+  background-color: #f4f4f5;
+  border: 1px solid var(--velora-border);
+  color: var(--velora-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.ordersCard {
+  background-color: var(--velora-surface);
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--velora-shadow-md);
+}
+
+.ordersTable {
+  margin-bottom: 0 !important;
+  border-collapse: collapse;
+}
+
+.ordersTable thead th {
+  background-color: var(--velora-bg);
+  border-bottom: 1px solid var(--velora-border);
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--velora-text-muted);
+}
+
+.ordersTable tbody td {
+  padding: 16px 20px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--velora-border);
+  color: var(--velora-dark);
+  font-size: 0.925rem;
+  font-weight: 500;
+}
+
+.ordersTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.ordersTable tbody tr:hover td {
+  background-color: #fcfbf8;
+}
+
+.orderNumber {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--velora-dark);
+}
+
+.orderPrice {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--velora-dark);
+}
+
+.detailsBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--velora-radius-sm);
+  background-color: transparent;
+  color: var(--velora-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--velora-transition);
+}
+
+.detailsBtn:hover {
+  background-color: var(--velora-accent-subtle);
+  color: var(--velora-accent-hover);
+}
+
+.detailsBtn svg {
+  transition: transform 0.2s ease;
+}
+
+.detailsBtn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Product Details Modal */
+.modalBackdrop {
+  background-color: rgba(24, 24, 27, 0.35) !important;
+  backdrop-filter: blur(4px);
+}
+
+.modalBackdrop.show {
+  opacity: 1 !important;
+}
+
+.detailsModalDialog {
+  max-width: 520px;
+}
+
+.detailsModalContent {
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-xl) !important;
+  overflow: hidden;
+  box-shadow: var(--velora-shadow-lg);
+}
+
+.modalHeader {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--velora-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modalCloseIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--velora-radius-full);
+  border: 1px solid var(--velora-border);
+  background-color: var(--velora-bg);
+  color: var(--velora-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--velora-transition);
+}
+
+.modalCloseIcon:hover {
+  background-color: var(--velora-dark);
+  border-color: var(--velora-dark);
+  color: #ffffff;
+}
+
+.modalTitle {
+  font-family: var(--velora-font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--velora-dark);
+  margin: 0 0 2px;
+}
+
+.modalSubtitle {
+  margin: 0;
+  font-size: 0.825rem;
+  color: var(--velora-text-muted);
+}
+
+.modalBody {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modalItemCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: var(--velora-bg);
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-md);
+  padding: 12px;
+}
+
+.modalItemThumb {
+  width: 68px;
+  height: 80px;
+  border-radius: var(--velora-radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--velora-surface-subtle);
+  border: 1px solid var(--velora-border);
+}
+
+.modalItemInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.modalItemTitle {
+  margin: 0 0 4px;
+  font-family: var(--velora-font-heading);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--velora-dark);
+}
+
+.modalItemMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.modalUnitPrice {
+  font-size: 13px;
+  color: var(--velora-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.qtyPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--velora-radius-full);
+  background-color: #f4f4f5;
+  border: 1px solid var(--velora-border);
+  color: var(--velora-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.modalLineTotal {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--velora-dark);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.modalFooter {
+  padding: 16px 24px;
+  border-top: 1px solid var(--velora-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modalTotalWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.modalTotalLabel {
+  font-size: 0.875rem;
+  color: var(--velora-text-muted);
+  font-weight: 500;
+}
+
+.modalTotalValue {
+  font-family: var(--velora-font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--velora-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.closeModalBtn {
+  background-color: var(--velora-dark) !important;
+  border-color: var(--velora-dark) !important;
+  color: #ffffff !important;
+  border-radius: var(--velora-radius-sm) !important;
+  padding: 8px 20px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  transition: var(--velora-transition) !important;
+}
+
+.closeModalBtn:hover {
+  background-color: var(--velora-dark-hover) !important;
+  border-color: var(--velora-dark-hover) !important;
+}
+
+@media (max-width: 576px) {
+  .ordersTable thead th,
+  .ordersTable tbody td {
+    padding: 12px 14px;
+  }
+
+  .modalItemCard {
+    align-items: flex-start;
+  }
+}

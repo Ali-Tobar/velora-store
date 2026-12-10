@@ -1,25 +1,209 @@
 /* ==========================================================================
-   Velora Footer Styles
+   Velora Storefront Footer Styles
    ========================================================================== */
 
 .footerContainer {
   margin-top: auto;
-  padding: 30px 0 24px;
-  border-top: 1px solid var(--velora-border);
+  padding: 52px 36px 24px;
+  border: 1px solid var(--velora-border);
+  border-bottom: none;
   background-color: var(--velora-surface);
+  color: var(--velora-text-muted);
+  border-radius: var(--velora-radius-xl) var(--velora-radius-xl) 0 0;
+  box-shadow: var(--velora-shadow-md);
+}
+
+.footerTop {
+  padding-bottom: 36px;
+}
+
+.brandColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background-color: var(--velora-dark);
+  color: #ffffff;
+  font-family: var(--velora-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--velora-transition);
+}
+
+.brandLink:hover .brandMark {
+  background-color: var(--velora-accent);
+}
+
+.brandWordmark {
+  font-family: var(--velora-font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--velora-dark);
+  letter-spacing: -0.02em;
+}
+
+.brandTagline {
+  margin: 0;
+  max-width: 310px;
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: var(--velora-text-muted);
 }
 
-.footerContent {
+.supportRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 7px 12px;
+  border-radius: var(--velora-radius-full);
+  background-color: var(--velora-bg);
+  border: 1px solid var(--velora-border);
+  color: var(--velora-text-secondary);
+  font-size: 0.825rem;
+  font-weight: 500;
+}
+
+.linkColumn,
+.perksColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.columnHeading {
+  margin: 0;
+  font-family: var(--velora-font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--velora-dark);
+}
+
+.linkList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footerLink {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--velora-text-secondary);
+  transition: var(--velora-transition);
+}
+
+.footerLink:hover {
+  color: var(--velora-accent);
+  transform: translateX(3px);
+}
+
+.perksList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.perkItem {
   display: flex;
   align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--velora-radius-md);
+  background-color: var(--velora-bg);
+  border: 1px solid var(--velora-border);
+}
+
+.perkIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--velora-radius-sm);
+  background-color: var(--velora-accent-subtle);
+  border: 1px solid var(--velora-accent-border);
+  color: var(--velora-accent);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  text-align: center;
+  flex-shrink: 0;
+}
+
+.perkTitle {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--velora-dark);
+  line-height: 1.25;
+}
+
+.perkSub {
+  margin: 2px 0 0;
+  font-size: 0.775rem;
+  color: var(--velora-text-muted);
+  line-height: 1.3;
+}
+
+.footerBottom {
+  padding-top: 22px;
+  border-top: 1px solid var(--velora-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .copyright {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--velora-text-muted);
+}
+
+.bottomBadges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bottomBadge {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--velora-text-muted);
+}
+
+.bottomDot {
+  color: var(--velora-text-light);
+}
+
+@media (max-width: 768px) {
+  .footerContainer {
+    padding: 36px 20px 20px;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
