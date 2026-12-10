@@ -118,7 +118,7 @@ All frontend requests use relative paths configured via `axios.defaults.baseURL 
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Ali-Tobar/velora-store.git
 cd velora-store
 ```
 
@@ -161,3 +161,9 @@ npm run preview  # Preview the production build locally
 - **Planned Next Steps:**
   - Replace the local mock API with a production Node.js / Express / MongoDB backend and server-side JWT verification.
   - Add unit and integration tests using Vitest and React Testing Library for slices, custom hooks, and checkout flows.
+
+---
+
+## Author
+
+- **Ali Tobar** — [GitHub](https://github.com/Ali-Tobar)
