@@ -7,17 +7,22 @@ import {
   cartItemRemove,
   cleanCartProductsFullInfo,
 } from "@store/cart/cartSlice";
+import { resetOrderStatus } from "@store/orders/ordersSlice";
 const useCart = () => {
   const dispatch = useAppDispatch();
   const { items, productsFullInfo, loading, error } = useAppSelector(
     (state) => state.cart,
   );
+  // Let the cart page show checkout only when the user is signed in.
+  const userAccessToken = useAppSelector((state) => state.auth.accessToken);
+  const placeOrderStatus = useAppSelector((state) => state.orders.loading);
 
   // Load the product details for the items that are currently in the cart and clean cart products information .
   useEffect(() => {
     const promise = dispatch(actGetProductsByItems());
     return () => {
       dispatch(cleanCartProductsFullInfo());
+      dispatch(resetOrderStatus());
       promise.abort();
     };
   }, [dispatch]);
@@ -43,7 +48,15 @@ const useCart = () => {
     },
     [dispatch],
   );
-  return { loading, error, products, changeQuantityHandler, removeItemHandler };
+  return {
+    loading,
+    error,
+    products,
+    userAccessToken,
+    placeOrderStatus,
+    changeQuantityHandler,
+    removeItemHandler,
+  };
 };
 
 export default useCart;

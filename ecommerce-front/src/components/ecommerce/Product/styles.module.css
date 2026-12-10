@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Product Card Styles
-   ========================================================================== */
+/* Product Card Styles */
 
 .product {
   width: 100%;
@@ -23,45 +21,9 @@
   box-shadow: var(--velora-shadow-md);
 }
 
-.productImg {
-  width: 100%;
-  height: 220px;
-  border-radius: var(--velora-radius-md);
-  overflow: hidden;
-  background-color: var(--velora-surface-subtle);
-  margin-bottom: 14px;
-  position: relative;
-}
-
-.productImg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.product:hover .productImg img {
+/* Use the element selector to avoid depending on ProductInfo's class names. */
+.product:hover img {
   transform: scale(1.05);
-}
-
-.product h2 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--velora-text-main);
-  margin: 0 0 6px 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  letter-spacing: -0.01em;
-}
-
-.product h3 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--velora-dark);
-  margin: 0 0 8px 0;
-  letter-spacing: -0.02em;
 }
 
 .maximumNotice {

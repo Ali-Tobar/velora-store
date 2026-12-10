@@ -2,14 +2,14 @@ import { memo, useEffect, useState } from "react";
 import { Button, Spinner, Modal } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import type { TProduct } from "@customTypes/product.types";
+import ProductInfo from "../ProductInfo/ProductInfo";
 import styles from "./styles.module.css";
 import { useAppDispatch } from "@store/hooks";
 import { addToCart } from "@store/cart/cartSlice";
 import Like from "@assets/svg/like.svg?react";
 import LikeFill from "@assets/svg/like-fill.svg?react";
 import { actLikeToggle } from "@store/wishlist/wishlistSlice";
-const { product, productImg, maximumNotice, addToCartBtn, wishlistBtn } =
-  styles;
+const { product, maximumNotice, addToCartBtn, wishlistBtn } = styles;
 
 // Avoid rendering this product again when its props have not changed.
 const Product = ({
@@ -87,8 +87,8 @@ const Product = ({
         </Modal.Footer>
       </Modal>
       <div className={product}>
-        <div className={productImg}>
-          <img src={img} alt={title} />
+        {/* ProductInfo provides shared details; its children hold product actions. */}
+        <ProductInfo direction="column" img={img} price={price} title={title}>
           <button
             type="button"
             className={wishlistBtn}
@@ -108,28 +108,26 @@ const Product = ({
               <Like />
             )}
           </button>
-        </div>
-        <h2>{title}</h2>
-        <h3>{price.toFixed(2)} EGP</h3>
-        <p className={maximumNotice}>
-          {quantityReachedToMax
-            ? "Maximum limit reached"
-            : `You can add ${currentRemainingQuantity} more`}
-        </p>
-        <Button
-          className={addToCartBtn}
-          onClick={handleAddToCart}
-          disabled={isBtnDisabled || quantityReachedToMax}
-        >
-          {isBtnDisabled ? (
-            <>
-              <Spinner animation="border" size="sm" />
-              Adding...
-            </>
-          ) : (
-            "Add to cart"
-          )}
-        </Button>
+          <p className={maximumNotice}>
+            {quantityReachedToMax
+              ? "Maximum limit reached"
+              : `You can add ${currentRemainingQuantity} more`}
+          </p>
+          <Button
+            className={addToCartBtn}
+            onClick={handleAddToCart}
+            disabled={isBtnDisabled || quantityReachedToMax}
+          >
+            {isBtnDisabled ? (
+              <>
+                <Spinner animation="border" size="sm" />
+                Adding...
+              </>
+            ) : (
+              "Add to cart"
+            )}
+          </Button>
+        </ProductInfo>
       </div>
     </>
   );

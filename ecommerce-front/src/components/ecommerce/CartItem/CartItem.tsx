@@ -2,15 +2,9 @@ import { Form, Button } from "react-bootstrap";
 import styles from "./styles.module.css";
 import type { TProduct } from "@customTypes/product.types";
 import { memo } from "react";
+import ProductInfo from "../ProductInfo/ProductInfo";
 
-const {
-  cartItem,
-  product,
-  productImg,
-  productInfo,
-  cartItemSelection,
-  removeBtn,
-} = styles;
+const { cartItem, cartItemSelection, removeBtn } = styles;
 
 type CartItemProps = TProduct & {
   changeQuantityHandler: (id: number, quantity: number) => void;
@@ -48,21 +42,15 @@ const CartItem = memo(
 
     return (
       <div className={cartItem}>
-        <div className={product}>
-          <div className={productImg}>
-            <img src={img} alt={title} />
-          </div>
-          <div className={productInfo}>
-            <h2>{title}</h2>
-            <h3>{price.toFixed(2)} EGP</h3>
-            <Button
-              className={`${removeBtn} mt-auto`}
-              onClick={() => removeItemHandler(id)}
-            >
-              Remove
-            </Button>
-          </div>
-        </div>
+        {/* Keep quantity controls beside the shared product details. */}
+        <ProductInfo direction="row" img={img} price={price} title={title}>
+          <Button
+            className={`${removeBtn} mt-auto`}
+            onClick={() => removeItemHandler(id)}
+          >
+            Remove
+          </Button>
+        </ProductInfo>
 
         <div className={cartItemSelection}>
           <span className="d-block mb-1">Quantity</span>

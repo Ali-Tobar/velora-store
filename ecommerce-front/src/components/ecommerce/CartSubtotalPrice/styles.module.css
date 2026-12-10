@@ -6,6 +6,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 20px 24px;
   background-color: var(--velora-surface);
   border: 1px solid var(--velora-border);
@@ -15,17 +16,54 @@
   box-shadow: var(--velora-shadow-xs);
 }
 
-.container span:first-child {
+/* Keep the label and amount grouped beside the checkout button. */
+.subtotal {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.subtotal span:first-child {
   display: block;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--velora-text-secondary);
 }
 
-.container span:last-child {
+.subtotal span:last-child {
   display: block;
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--velora-dark);
   letter-spacing: -0.02em;
+}
+
+.placeOrderBtn {
+  flex-shrink: 0;
+  background-color: var(--velora-dark) !important;
+  border-color: var(--velora-dark) !important;
+  border-radius: var(--velora-radius-md) !important;
+  font-weight: 600 !important;
+  padding: 9px 16px !important;
+}
+
+.placeOrderBtn:hover {
+  background-color: var(--velora-accent) !important;
+  border-color: var(--velora-accent) !important;
+}
+
+@media (max-width: 575.98px) {
+  .container {
+    flex-wrap: wrap;
+  }
+
+  .subtotal {
+    min-width: 100%;
+  }
+
+  .placeOrderBtn {
+    margin-left: auto;
+  }
 }

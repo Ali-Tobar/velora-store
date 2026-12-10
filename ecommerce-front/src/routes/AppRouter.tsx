@@ -14,7 +14,9 @@ const Login = lazy(() => import("@pages/Login"));
 const Register = lazy(() => import("@pages/Register"));
 const Cart = lazy(() => import("@pages/Cart"));
 const Wishlist = lazy(() => import("@pages/Wishlist"));
-const Profile = lazy(() => import("@pages/Profile"));
+const ProfileLayout = lazy(() => import("@layouts/ProfileLayout/ProfileLayout"));
+const Account = lazy(() => import("@pages/Account"));
+const Orders = lazy(() => import("@pages/Orders"));
 // page Error
 import Error from "@pages/Error";
 
@@ -112,14 +114,33 @@ const router = createBrowserRouter([
       },
       {
         path: "profile",
-        // Keep account details available only to signed-in users.
+        // Keep profile pages protected and load their shared layout lazily.
         element: (
           <ProtectedRoute>
             <Suspense fallback={<PageSuspenseFallback />}>
-              <Profile />
+              <ProfileLayout />
             </Suspense>
           </ProtectedRoute>
         ),
+        // Keep the profile layout visible while a lazy child page loads.
+        children: [
+          {
+            index: true,
+            element: (
+              <Suspense fallback={<PageSuspenseFallback />}>
+                <Account />
+              </Suspense>
+            ),
+          },
+          {
+            path: "orders",
+            element: (
+              <Suspense fallback={<PageSuspenseFallback />}>
+                <Orders />
+              </Suspense>
+            ),
+          },
+        ],
       },
     ],
   },

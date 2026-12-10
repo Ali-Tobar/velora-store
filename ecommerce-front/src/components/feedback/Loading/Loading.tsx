@@ -3,6 +3,7 @@ import {
   CategorySkeleton,
   ProductSkeleton,
   CartSkeleton,
+  TableSkeleton,
 } from "../skeletons";
 import LottieHandler from "../LottieHandler/LottieHandler";
 
@@ -10,6 +11,7 @@ const skeletonsTypes = {
   category: CategorySkeleton,
   product: ProductSkeleton,
   cart: CartSkeleton,
+  table: TableSkeleton,
 };
 
 type TLoadingType = keyof typeof skeletonsTypes;

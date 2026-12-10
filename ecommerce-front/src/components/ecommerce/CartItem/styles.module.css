@@ -20,49 +20,6 @@
   box-shadow: var(--velora-shadow-sm);
 }
 
-.product {
-  display: flex;
-  gap: 16px;
-}
-
-.productImg {
-  width: 110px;
-  height: 120px;
-  border-radius: var(--velora-radius-md);
-  overflow: hidden;
-  background-color: var(--velora-surface-subtle);
-  flex-shrink: 0;
-}
-
-.productImg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.productInfo {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 160px;
-}
-
-.product h2 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--velora-text-main);
-  margin: 0 0 6px 0;
-  letter-spacing: -0.01em;
-}
-
-.product h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--velora-dark);
-  margin: 0 0 10px 0;
-}
-
 /* Clean Modern Remove Button */
 .removeBtn {
   width: 90px;

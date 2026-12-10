@@ -15,6 +15,7 @@ import productsReducer from "@store/products/productsSlice";
 import cartReducer from "./cart/cartSlice";
 import wishlistReducer from "./wishlist/wishlistSlice";
 import authReducer from "./auth/authSlice";
+import ordersReducer from "./orders/ordersSlice";
 
 // Keep the signed-in user and token, but not temporary loading or error state.
 const authPersistConfig = {
@@ -36,6 +37,7 @@ const rootReducer = combineReducers({
   products: productsReducer,
   cart: persistReducer(cartPersistConfig, cartReducer),
   wishlist: wishlistReducer,
+  orders: ordersReducer,
 });
 
 // Combine the store sections used by the app.
