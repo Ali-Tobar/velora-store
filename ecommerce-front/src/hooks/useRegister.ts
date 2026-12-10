@@ -10,11 +10,14 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import useCheckEmailAvailability from "./useCheckEmailAvailability";
 
 const useRegister = () => {
+  // Get Redux actions and navigation so this hook can handle registration.
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { loading, error, accessToken } = useAppSelector(
     (state) => state.auth,
   );
+
+  // Create the form and validate each field when it loses focus.
   const {
     register,
     handleSubmit,
@@ -25,6 +28,8 @@ const useRegister = () => {
     mode: "onBlur",
     resolver: zodResolver(signUpSchema),
   });
+
+  // Share email availability results with the registration form.
   const {
     emailAvailabilityStatus,
     enteredEmail,
@@ -33,6 +38,7 @@ const useRegister = () => {
   } = useCheckEmailAvailability();
 
   const submitForm: SubmitHandler<signUpType> = (data) => {
+    // Do not submit while the email is being checked or already used.
     if (
       emailAvailabilityStatus === "notAvailable" ||
       emailAvailabilityStatus === "checking"
@@ -41,6 +47,8 @@ const useRegister = () => {
     }
 
     const { firstName, lastName, email, password } = data;
+
+    // Send the account data to Redux and redirect after success.
     dispatch(actAuthRegister({ firstName, lastName, email, password }))
       .unwrap()
       .then(() => navigate("/login?message=account_created"))
@@ -50,6 +58,7 @@ const useRegister = () => {
   };
 
   const emailOnBlurHandler = async (e: React.FocusEvent<HTMLInputElement>) => {
+    // Validate the email first, then check it in the backend.
     await trigger("email");
     const value = e.target.value;
 
@@ -57,12 +66,14 @@ const useRegister = () => {
     if (isDirty && !invalid && enteredEmail !== value) {
       checkEmailAvailability(value);
     }
+    // Remove the old availability result if the email is not valid.
     if (isDirty && invalid && enteredEmail) {
       resetCheckEmailAvailability();
     }
   };
 
   useEffect(() => {
+    // Clear old loading and error values when the page is closed.
     return () => {
       dispatch(resetUI());
     };

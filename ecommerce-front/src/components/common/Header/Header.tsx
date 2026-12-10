@@ -10,6 +10,7 @@ const Header = () => {
   const dispatch = useAppDispatch();
   const { accessToken, user } = useAppSelector((state) => state.auth);
 
+  // Load the current user's wishlist IDs whenever they are logged in.
   useEffect(() => {
     if (accessToken) {
       dispatch(actGetWishlist("ProductIds"));
@@ -93,6 +94,7 @@ const Header = () => {
                     </NavDropdown.Item>
                     <NavDropdown.Item>Orders</NavDropdown.Item>
                     <NavDropdown.Divider />
+                    {/* Logging out clears the session and takes the user home. */}
                     <NavDropdown.Item
                       as={NavLink}
                       to="/"

@@ -21,6 +21,7 @@ const wishlistSlice = createSlice({
   name: "wishlist",
   initialState,
   reducers: {
+    // Remove old product details before loading a fresh wishlist view.
     cleanWishlistProductsFullInfo: (state) => {
       state.productsFullInfo = [];
     },
@@ -47,7 +48,7 @@ const wishlistSlice = createSlice({
       }
     });
 
-    //get wishlist items
+    // Start loading and clear any old wishlist error.
     builder.addCase(actGetWishlist.pending, (state) => {
       state.loading = "pending";
       state.error = null;
@@ -72,6 +73,7 @@ const wishlistSlice = createSlice({
         state.error = action.payload;
       }
     });
+    // Clear the user's wishlist when they log out.
     builder.addCase(authLogout, (state) => {
       state.itemsId = [];
       state.productsFullInfo = [];

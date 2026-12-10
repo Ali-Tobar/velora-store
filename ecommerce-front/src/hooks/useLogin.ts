@@ -7,11 +7,13 @@ import { signInSchema, type signInType } from "@validations/signInSchema";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
 const useLogin = () => {
+  // Read the login state and prepare navigation for the user.
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { loading, error, accessToken } = useAppSelector((state) => state.auth);
   const [searchParams, setSearchParams] = useSearchParams();
 
+  // Use Zod to validate the email and password as the user types.
   const {
     register,
     handleSubmit,
@@ -22,9 +24,11 @@ const useLogin = () => {
   });
 
   const submitForm: SubmitHandler<signInType> = (data) => {
+    // Send the credentials and wait for the login request to finish.
     dispatch(actAuthLogin(data))
       .unwrap()
       .then(() => {
+        // Remove the temporary message before returning to the home page.
         if (searchParams.get("message")) {
           setSearchParams("");
         }
@@ -36,6 +40,7 @@ const useLogin = () => {
   };
 
   useEffect(() => {
+    // Clear old login feedback when leaving this page.
     return () => {
       dispatch(resetUI());
     };

@@ -22,9 +22,11 @@ const actAuthLogin = createAsyncThunk(
     const { rejectWithValue } = thunk;
 
     try {
+      // Send the entered credentials and read the returned user session.
       const res = await axios.post<TResponse>("/login", formData);
       return res.data;
     } catch (error) {
+      // Turn the request error into a message that the auth state can use.
       return rejectWithValue(axiosErrorHandler(error));
     }
   },
