@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Info — Velora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#18181B',
+        'on-primary': '#FFFFFF',
+        'accent': '#C2410C',
+        'on-accent': '#FFFFFF',
+        'accent-tint': '#FFF7ED',
+        'on-accent-tint': '#C2410C',
+        'surface': '#FAF9F6',
+        'on-surface': '#18181B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#18181B',
+        'surface-hover': '#F7F6F2',
+        'on-surface-hover': '#18181B',
+        'surface-pill': '#F4F4F5',
+        'on-surface-pill': '#52525B',
+        'secondary-text': '#71717A',
+        'nav-text': '#52525B',
+        'border-hairline': '#ECEAE4',
+        'border-subtle': '#F2F0EA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'modal-item': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '28px',
+        '4xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Sticky Navbar (72px) -->
+    <header class="sticky top-0 z-40 bg-surface-card border-b border-border-hairline">
+      <div class="max-w-[1200px] mx-auto px-2xl h-[72px] flex items-center justify-between gap-lg">
+        <!-- Brand Logo -->
+        <a href="#home" class="inline-flex items-center gap-sm text-on-surface no-underline shrink-0">
+          <span class="w-3xl h-3xl rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <svg class="w-lg h-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 6l7 12 7-12"></path>
+            </svg>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Velora</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-4xl">
+          <a href="#home" data-design-text-token="body-md" class="font-body text-body-md font-medium text-nav-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Home</a>
+          <a href="#categories" data-design-text-token="body-md" class="font-body text-body-md font-medium text-nav-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Categories</a>
+          <a href="#about" data-design-text-token="body-md" class="font-body text-body-md font-medium text-nav-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">About</a>
+        </nav>
+
+        <!-- Right Account & Utility Pills -->
+        <div class="flex items-center gap-md shrink-0">
+          <span data-design-text-token="body-sm" class="hidden sm:inline font-body text-body-sm font-medium text-on-surface">Welcome: Ali Tobar</span>
+          <a href="#wishlist" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface-card border border-border-hairline text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change no-underline">
+            <svg class="w-lg h-lg text-nav-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+            </svg>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-on-surface">Wishlist</span>
+            <span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-xl h-xl px-xs rounded-full bg-accent-tint text-on-accent-tint font-body text-label-md tabular-nums">2</span>
+          </a>
+          <a href="#cart" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-surface-card border border-border-hairline text-on-surface hover:bg-surface-hover transition-colors duration-state-change ease-state-change no-underline">
+            <svg class="w-lg h-lg text-nav-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+            </svg>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm font-medium text-on-surface">Cart</span>
+            <span data-design-text-token="label-md" class="inline-flex items-center justify-center min-w-xl h-xl px-xs rounded-full bg-accent-tint text-on-accent-tint font-body text-label-md tabular-nums">2</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-2xl py-4xl">
+      <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-4xl items-start">
+
+        <!-- Left Profile Sidebar (260px) -->
+        <aside aria-label="Account navigation" class="bg-surface-card border border-border-hairline rounded-lg p-xl shadow-[0_6px_24px_rgba(24,24,27,0.04)]">
+          <div class="flex items-center gap-md pb-lg mb-lg border-b border-border-subtle">
+            <div class="w-10 h-10 rounded-full bg-surface-pill text-on-surface flex items-center justify-center shrink-0">
+              <span data-design-text-token="body-sm" class="font-headline text-body-sm font-semibold">AT</span>
+            </div>
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface-card truncate">Ali Tobar</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text truncate">tobar@gmail.com</p>
+            </div>
+          </div>
+
+          <nav class="flex flex-col gap-xs">
+            <a href="#account-info" aria-current="page" class="flex items-center gap-md px-lg py-md rounded bg-primary text-on-primary no-underline transition-colors duration-state-change ease-state-change">
+              <svg class="w-lg h-lg shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium">Account Info</span>
+            </a>
+            <a href="#orders" class="flex items-center gap-md px-lg py-md rounded text-nav-text hover:bg-surface-hover hover:text-on-surface-hover no-underline transition-colors duration-state-change ease-state-change">
+              <svg class="w-lg h-lg shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium">Orders</span>
+            </a>
+          </nav>
+        </aside>
+
+        <!-- Account Info Content -->
+        <section class="flex flex-col gap-3xl">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Account Info</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">Manage your personal profile details</p>
+          </div>
+
+          <!-- Main Profile Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-border-hairline rounded-lg p-4xl shadow-[0_6px_24px_rgba(24,24,27,0.04)]">
+            <header class="flex flex-wrap items-center justify-between gap-lg pb-2xl mb-2xl border-b border-border-subtle">
+              <div class="flex items-center gap-lg">
+                <div class="w-12 h-12 rounded-full bg-surface-pill text-on-surface flex items-center justify-center shrink-0">
+                  <span data-design-text-token="body-lg" class="font-headline text-body-lg font-semibold">AT</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">Ali Tobar</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">tobar@gmail.com</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-md" class="inline-flex items-center px-md py-xs rounded-full bg-accent-tint text-on-accent-tint font-body text-label-md font-medium">Verified Member</span>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+              <div class="bg-surface border border-border-hairline rounded-md px-xl py-lg flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-secondary-text">First Name</span>
+                <span data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface-card">Ali</span>
+              </div>
+              <div class="bg-surface border border-border-hairline rounded-md px-xl py-lg flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-secondary-text">Last Name</span>
+                <span data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface-card">Tobar</span>
+              </div>
+              <div class="sm:col-span-2 bg-surface border border-border-hairline rounded-md px-xl py-lg flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-body text-label-md text-secondary-text">Email Address</span>
+                <span data-design-text-token="body-lg" class="font-body text-body-lg font-medium text-on-surface-card">tobar@gmail.com</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Complete Storefront Footer -->
+    <footer class="bg-surface-card border-t border-border-hairline">
+      <div class="max-w-[1200px] mx-auto px-2xl py-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4xl">
+          <!-- Column 1: Brand -->
+          <div class="flex flex-col gap-md">
+            <a href="#home" class="inline-flex items-center gap-sm text-on-surface no-underline self-start">
+              <span class="w-3xl h-3xl rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+                <svg class="w-lg h-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 6l7 12 7-12"></path>
+                </svg>
+              </span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Velora</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text max-w-xs text-pretty">Thoughtfully made everyday clothing crafted for comfort and durability.</p>
+          </div>
+
+          <!-- Column 2: Shop -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="body-md" class="font-body text-body-md font-semibold text-on-surface">Shop</h3>
+            <ul class="flex flex-col gap-sm list-none p-0 m-0">
+              <li><a href="#categories" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Categories</a></li>
+              <li><a href="#men" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Men</a></li>
+              <li><a href="#women" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Women</a></li>
+              <li><a href="#kids" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Kids</a></li>
+              <li><a href="#sport" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Sport</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Customer Care -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="body-md" class="font-body text-body-md font-semibold text-on-surface">Customer Care</h3>
+            <ul class="flex flex-col gap-sm list-none p-0 m-0">
+              <li><a href="#account-info" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Account Info</a></li>
+              <li><a href="#orders" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">My Orders</a></li>
+              <li><a href="#wishlist" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">Wishlist</a></li>
+              <li><a href="#about" data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change no-underline">About Velora</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-border-subtle">
+        <div class="max-w-[1200px] mx-auto px-2xl py-xl flex flex-col sm:flex-row items-center justify-between gap-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">© 2026 Velora. All rights reserved.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-secondary-text">Free Shipping Over $150 • 30-Day Easy Returns</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

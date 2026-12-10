@@ -233,7 +233,18 @@
       "max": 7
     }
   ],
-  "wishlist": [],
+  "wishlist": [
+    {
+      "userId": 5,
+      "productId": 1,
+      "id": 1
+    },
+    {
+      "userId": 5,
+      "productId": 2,
+      "id": 2
+    }
+  ],
   "orders": [
     {
       "userId": 5,
@@ -276,6 +287,27 @@
       ],
       "subtotal": 1319,
       "id": 2
+    },
+    {
+      "userId": 5,
+      "items": [
+        {
+          "id": 1,
+          "title": "Tailored Linen Blazer",
+          "price": 899,
+          "img": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
+          "quantity": 1
+        },
+        {
+          "id": 2,
+          "title": "Slim Fit Oxford Shirt",
+          "price": 420,
+          "img": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 1319,
+      "id": 3
     }
   ]
 }
