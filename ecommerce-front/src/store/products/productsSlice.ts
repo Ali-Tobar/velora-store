@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import actGetProductsByCatPrefix from "./act/actGetProductsByCatPrefix";
+import actGetFeaturedProducts from "./act/actGetFeaturedProducts";
 import type { TLoading, TProduct } from "@customTypes/index";
 import { isString } from "@customTypes/index";
 
@@ -46,9 +47,26 @@ const productsSlice = createSlice({
         state.error = action.payload;
       }
     });
+
+    // Featured products for the home page storefront.
+    builder.addCase(actGetFeaturedProducts.pending, (state) => {
+      state.loading = "pending";
+      state.error = null;
+    });
+    builder.addCase(actGetFeaturedProducts.fulfilled, (state, action) => {
+      state.loading = "succeeded";
+      state.records = action.payload;
+    });
+    builder.addCase(actGetFeaturedProducts.rejected, (state, action) => {
+      if (action.meta.aborted) return;
+      state.loading = "failed";
+      if (isString(action.payload)) {
+        state.error = action.payload;
+      }
+    });
   },
 });
 
 export const { cleanUpProductsRecords } = productsSlice.actions;
-export { actGetProductsByCatPrefix };
+export { actGetProductsByCatPrefix, actGetFeaturedProducts };
 export default productsSlice.reducer;
