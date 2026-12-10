@@ -1,59 +1,35 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Col, Form, Row } from "react-bootstrap";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { Button, Col, Form, Row, Spinner } from "react-bootstrap";
+import { Navigate } from "react-router-dom";
 import { Heading } from "@components/common";
 import { Input } from "@components/forms";
-import { signUpSchema, type signUpType } from "@validations/signUpSchema";
-import { useCheckEmailAvailability } from "@hooks/index";
+import { useRegister } from "@hooks/index";
 
 const Register = () => {
-  // The schema provides the field types and validation rules.
   const {
+    loading,
+    error,
+    accessToken,
+    formErrors,
     register,
     handleSubmit,
-    formState: { errors },
-    getFieldState,
-    trigger,
-  } = useForm<signUpType>({
-    mode: "onBlur",
-    resolver: zodResolver(signUpSchema),
-  });
-
-  const {
     emailAvailabilityStatus,
-    enteredEmail,
-    checkEmailAvailability,
-    resetCheckEmailAvailability,
-  } = useCheckEmailAvailability();
-
-  const submitForm: SubmitHandler<signUpType> = (data) => {
-    if (emailAvailabilityStatus === "notAvailable") return;
-    console.log(data);
-  };
-
-  // Check availability only after the email passes validation.
-  const emailOnBlurHandler = async (e: React.FocusEvent<HTMLInputElement>) => {
-    await trigger("email");
-    const value = e.target.value;
-    const { isDirty, invalid } = getFieldState("email");
-    if (isDirty && !invalid && enteredEmail !== value) {
-      checkEmailAvailability(value);
-    }
-    // Clear an old result if the email becomes invalid.
-    if (isDirty && invalid && enteredEmail) {
-      resetCheckEmailAvailability();
-    }
-  };
+    emailOnBlurHandler,
+    submitForm,
+  } = useRegister();
 
   // Show schema errors before availability errors.
-  const emailError = errors.email?.message
-    ? errors.email.message
+  const emailError = formErrors.email?.message
+    ? formErrors.email.message
     : emailAvailabilityStatus === "notAvailable"
       ? "This email is already in use."
       : emailAvailabilityStatus === "failed"
         ? "Error from the server."
         : "";
 
+  // Registered users should continue to the storefront instead.
+  if (accessToken) {
+    return <Navigate replace to="/" />;
+  }
   return (
     <>
       <Heading title="User Registration" />
@@ -66,13 +42,13 @@ const Register = () => {
               label="First Name"
               name="firstName"
               register={register}
-              error={errors.firstName?.message}
+              error={formErrors.firstName?.message}
             />
             <Input
               label="Last Name"
               name="lastName"
               register={register}
-              error={errors.lastName?.message}
+              error={formErrors.lastName?.message}
             />
             <Input
               label="Email address"
@@ -97,23 +73,35 @@ const Register = () => {
               name="password"
               type="password"
               register={register}
-              error={errors.password?.message}
+              error={formErrors.password?.message}
             />
             <Input
               label="Confirm Password"
               name="confirmPassword"
               type="password"
               register={register}
-              error={errors.confirmPassword?.message}
+              error={formErrors.confirmPassword?.message}
             />
+            {/* Block repeat submissions while checking email or creating the account. */}
             <Button
-              className="text-white"
+              className="text-white d-inline-flex align-items-center justify-content-center gap-2"
               type="submit"
               variant="info"
-              disabled={emailAvailabilityStatus === "checking"}
+              disabled={
+                emailAvailabilityStatus === "checking" || loading === "pending"
+              }
             >
-              Submit
+              {loading === "pending" ? (
+                <>
+                  <Spinner animation="border" size="sm" aria-hidden="true" />
+                  <span className="small fw-medium">Loading...</span>
+                </>
+              ) : (
+                "Submit"
+              )}
             </Button>
+            {/* Show registration errors returned by the server. */}
+            {error && <p className="text-danger mt-2">{error}</p>}
           </Form>
         </Col>
       </Row>

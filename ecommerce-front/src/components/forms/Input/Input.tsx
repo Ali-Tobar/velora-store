@@ -25,6 +25,7 @@ const Input = <TFieldValue extends FieldValues>({
   success,
   disabled,
 }: InputProps<TFieldValue>) => {
+
   const { onBlur: rhfOnBlur, ...registerProps } = register(name);
 
   // Keep React Hook Form's blur handler when a custom one is used.

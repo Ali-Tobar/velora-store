@@ -233,14 +233,63 @@
       "max": 7
     }
   ],
-  "wishlist": [],
+  "wishlist": [
+    {
+      "userId": 1,
+      "productId": 3,
+      "id": 1
+    },
+    {
+      "userId": 1,
+      "productId": 4,
+      "id": 2
+    },
+    {
+      "userId": 5,
+      "productId": 1,
+      "id": 3
+    },
+    {
+      "userId": 5,
+      "productId": 2,
+      "id": 4
+    }
+  ],
   "users": [
     {
-      "id": 1,
+      "email": "tobarali1@gmail.com",
+      "password": "$2a$10$TJS2SLdWA2jZsAOT3gMru.QLWrLf7p4nyZ5VuvYsjnwAKpVOSFR5a",
+      "firstName": "Ali1",
+      "lastName": "Tobar1",
+      "id": 1
+    },
+    {
+      "email": "tobarali2@gmail.com",
+      "password": "$2a$10$jV9mnTrdur.oYF79u6na6unAJenQzyCmN7yxSxJMpwLkkPXhnx4Ta",
+      "firstName": "Ali2",
+      "lastName": "Tobar2",
+      "id": 2
+    },
+    {
+      "email": "tobarali5@gmail.com",
+      "password": "$2a$10$cLY/qsBu4V/kZ9KDgfGHT.NfqOb.ozgfFJbDJy4iNVF47p6.5yGMe",
+      "firstName": "Ali5",
+      "lastName": "Tobar5",
+      "id": 3
+    },
+    {
+      "email": "Ahmd@gmail.com",
+      "password": "$2a$10$WMQJWi1zVqkQRHpRIjlJQ.SXeIhBRl0s5ShMIlcbQmLEMjjD.tvhS",
+      "firstName": "Ahmed",
+      "lastName": "Tobar",
+      "id": 4
+    },
+    {
+      "email": "tobar@gmail.com",
+      "password": "$2a$10$KCV5ssuR5gD42WqrdI2iFe3XK48NJycgBmsZwmGUCSietliEEK8Wy",
       "firstName": "Ali",
       "lastName": "Tobar",
-      "email": "ali@gmail.com",
-      "password": "Password@1"
+      "id": 5
     }
   ]
 }

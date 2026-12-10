@@ -1,49 +1,76 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Col, Form, Row } from "react-bootstrap";
-import { useForm, type SubmitHandler } from "react-hook-form";
+
+import { Button, Col, Form, Row, Alert, Spinner } from "react-bootstrap";
+import { Navigate } from "react-router-dom";
+
 import { Heading } from "@components/common";
 import { Input } from "@components/forms";
-import { signInSchema, type signInType } from "@validations/signInSchema";
+import { useLogin } from "@hooks/index";
+
+import styles from "./Login.module.css";
 
 const Login = () => {
-  // Run the Zod checks when a field loses focus.
   const {
+    loading,
+    error,
+    accessToken,
+    formErrors,
+    searchParams,
     register,
     handleSubmit,
-    formState: { errors },
-  } = useForm<signInType>({
-    mode: "onBlur",
-    resolver: zodResolver(signInSchema),
-  });
+    submitForm,
+  } = useLogin();
 
-  // This runs only after the form passes validation.
-  const submitForm: SubmitHandler<signInType> = (data) => {
-    console.log(data);
-  };
-
+  // Signed-in users do not need to see the login form.
+  if (accessToken) {
+    return <Navigate replace to="/" />;
+  }
   return (
     <>
       <Heading title="User Login" />
       <Row>
         <Col xs={12} md={{ span: 6, offset: 3 }}>
+          {/* Show the reason for arriving here from a protected page or registration. */}
+          {searchParams.get("message") === "login_required" && (
+            <Alert variant="info">You need to login to view this content</Alert>
+          )}
+          {searchParams.get("message") === "account_created" && (
+            <Alert variant="success">
+              Your account successfully created, please login!
+            </Alert>
+          )}
           <Form onSubmit={handleSubmit(submitForm)}>
             {/* register connects each input, and errors provides its message. */}
             <Input
               label="Email address"
               name="email"
               register={register}
-              error={errors.email?.message}
+              error={formErrors.email?.message}
             />
             <Input
               label="Password"
               name="password"
               type="password"
               register={register}
-              error={errors.password?.message}
+              error={formErrors.password?.message}
             />
-            <Button className="text-white" type="submit" variant="info">
-              Submit
+            {/* Prevent duplicate requests and show progress while login is pending. */}
+            <Button
+              className={styles.submitButton}
+              type="submit"
+              variant="info"
+              disabled={loading === "pending"}
+            >
+              {loading === "pending" ? (
+                <>
+                  <Spinner animation="border" size="sm" aria-hidden="true" />
+                  <span>Loading...</span>
+                </>
+              ) : (
+                "Submit"
+              )}
             </Button>
+            {/* Display server-side login errors beside the form. */}
+            {error && <p className="text-danger mt-2">{error}</p>}
           </Form>
         </Col>
       </Row>

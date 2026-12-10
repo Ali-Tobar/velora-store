@@ -14,10 +14,12 @@ const Login = lazy(() => import("@pages/Login"));
 const Register = lazy(() => import("@pages/Register"));
 const Cart = lazy(() => import("@pages/Cart"));
 const Wishlist = lazy(() => import("@pages/Wishlist"));
-
+const Profile = lazy(() => import("@pages/Profile"));
 // page Error
 import Error from "@pages/Error";
 
+// Shared guard for routes that require a signed-in user.
+import ProtectedRoute from "@components/Auth/ProtectedRoute";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -37,7 +39,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/Cart",
+        path: "cart",
         element: (
           <Suspense fallback={<PageSuspenseFallback />}>
             <Cart />
@@ -53,11 +55,14 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: "/wishlist",
+        path: "wishlist",
+        // Guests are sent to login before they can view their wishlist.
         element: (
-          <Suspense fallback={<PageSuspenseFallback />}>
-            <Wishlist />
-          </Suspense>
+          <ProtectedRoute>
+            <Suspense fallback={<PageSuspenseFallback />}>
+              <Wishlist />
+            </Suspense>
+          </ProtectedRoute>
         ),
       },
       {
@@ -103,6 +108,17 @@ const router = createBrowserRouter([
           <Suspense fallback={<PageSuspenseFallback />}>
             <Register />
           </Suspense>
+        ),
+      },
+      {
+        path: "profile",
+        // Keep account details available only to signed-in users.
+        element: (
+          <ProtectedRoute>
+            <Suspense fallback={<PageSuspenseFallback />}>
+              <Profile />
+            </Suspense>
+          </ProtectedRoute>
         ),
       },
     ],

@@ -14,6 +14,14 @@ import categoriesReducer from "@store/categories/categoriesSlice";
 import productsReducer from "@store/products/productsSlice";
 import cartReducer from "./cart/cartSlice";
 import wishlistReducer from "./wishlist/wishlistSlice";
+import authReducer from "./auth/authSlice";
+
+// Keep the signed-in user and token, but not temporary loading or error state.
+const authPersistConfig = {
+  key: "auth",
+  storage,
+  whitelist: ["user", "accessToken"],
+};
 // Save only the cart items between visits.
 const cartPersistConfig = {
   key: "cart",
@@ -21,18 +29,13 @@ const cartPersistConfig = {
   whitelist: ["items"],
 };
 
-const wishlistPersistConfig = {
-  key: "wishlist",
-  storage,
-  whitelist: ["itemsId"],
-};
-
 // Keep each part of the app under its own store key.
 const rootReducer = combineReducers({
+  auth: persistReducer(authPersistConfig, authReducer),
   categories: categoriesReducer,
   products: productsReducer,
   cart: persistReducer(cartPersistConfig, cartReducer),
-  wishlist: persistReducer(wishlistPersistConfig, wishlistReducer),
+  wishlist: wishlistReducer,
 });
 
 // Combine the store sections used by the app.
@@ -53,5 +56,5 @@ export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;
 export { store };
 
-// Start saving and restoring the cart.
+// Start persisting and restoring the selected app state.
 export const persistor = persistStore(store);

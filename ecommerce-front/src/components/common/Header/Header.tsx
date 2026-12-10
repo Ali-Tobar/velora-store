@@ -1,9 +1,20 @@
-import { Navbar, Nav, Container } from "react-bootstrap";
+import { Navbar, Nav, Container, NavDropdown } from "react-bootstrap";
 import { NavLink } from "react-router-dom";
 import HeaderLeftBar from "./HeaderLeftBar/HeaderLeftBar";
 import styles from "./styles.module.css";
-
+import { useAppSelector, useAppDispatch } from "@store/hooks";
+import { authLogout } from "@store/auth/authSlice";
+import { useEffect } from "react";
+import { actGetWishlist } from "@store/wishlist/wishlistSlice";
 const Header = () => {
+  const dispatch = useAppDispatch();
+  const { accessToken, user } = useAppSelector((state) => state.auth);
+
+  useEffect(() => {
+    if (accessToken) {
+      dispatch(actGetWishlist("ProductIds"));
+    }
+  }, [dispatch, accessToken]);
   return (
     <header className={styles.header}>
       <Navbar expand="lg" className={styles.navbar}>
@@ -50,20 +61,47 @@ const Header = () => {
                 About
               </Nav.Link>
             </Nav>
-
             {/* Right Side Actions */}
             <div className={styles.rightNavGroup}>
               <Nav className={styles.authNav}>
-                <Nav.Link as={NavLink} to="Login" className={styles.authLink}>
-                  Login
-                </Nav.Link>
-                <Nav.Link
-                  as={NavLink}
-                  to="Register"
-                  className={styles.registerLink}
-                >
-                  Register
-                </Nav.Link>
+                {/* Show sign-in links to guests and account options to signed-in users. */}
+                {!accessToken ? (
+                  <>
+                    <Nav.Link
+                      as={NavLink}
+                      to="login"
+                      className={styles.authLink}
+                    >
+                      Login
+                    </Nav.Link>
+                    <Nav.Link
+                      as={NavLink}
+                      to="register"
+                      className={styles.registerLink}
+                    >
+                      Register
+                    </Nav.Link>
+                  </>
+                ) : (
+                  <NavDropdown
+                    title={`Welcome: ${user?.firstName} ${user?.lastName}`}
+                    id="basic-nav-dropdown"
+                    className={styles.accountDropdown}
+                  >
+                    <NavDropdown.Item as={NavLink} to="profile" end>
+                      Profile
+                    </NavDropdown.Item>
+                    <NavDropdown.Item>Orders</NavDropdown.Item>
+                    <NavDropdown.Divider />
+                    <NavDropdown.Item
+                      as={NavLink}
+                      to="/"
+                      onClick={() => dispatch(authLogout())}
+                    >
+                      Logout
+                    </NavDropdown.Item>
+                  </NavDropdown>
+                )}
               </Nav>
 
               <HeaderLeftBar />

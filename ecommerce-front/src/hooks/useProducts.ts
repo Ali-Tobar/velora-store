@@ -12,11 +12,15 @@ const useProducts = () => {
   const { loading, error, records } = useAppSelector((state) => state.products);
   const cartItem = useAppSelector((state) => state.cart.items);
   const wishlistItemsId = useAppSelector((state) => state.wishlist.itemsId);
+  const userAccessToken = useAppSelector((state) => state.auth.accessToken);
+
   const productFullInfo = records.map((el) => ({
     ...el,
     quantity: cartItem[el.id] || 0,
     isLiked: wishlistItemsId.includes(el.id),
+    isAuthenticated: Boolean(userAccessToken),
   }));
+
   useEffect(() => {
     // Fetch products when the category in the URL changes.
     if (!prefix) return;

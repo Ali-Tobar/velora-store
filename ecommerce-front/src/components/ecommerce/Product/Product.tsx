@@ -1,5 +1,6 @@
 import { memo, useEffect, useState } from "react";
-import { Button, Spinner } from "react-bootstrap";
+import { Button, Spinner, Modal } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
 import type { TProduct } from "@customTypes/product.types";
 import styles from "./styles.module.css";
 import { useAppDispatch } from "@store/hooks";
@@ -19,10 +20,17 @@ const Product = ({
   max,
   quantity,
   isLiked,
+  isAuthenticated,
 }: TProduct) => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+
+  const [showModal, setShowModal] = useState(false);
+
   const [isBtnDisabled, setIsBtnDisabled] = useState(false);
+
   const [isLoading, setIsLoading] = useState(false); //Local State
+
   // Show how many more items can be added.
   const currentRemainingQuantity = max - (quantity ?? 0);
   const quantityReachedToMax = currentRemainingQuantity <= 0 ? true : false;
@@ -46,62 +54,84 @@ const Product = ({
   };
 
   const likeToggleHandler = () => {
-    if (isLoading) return;
-    setIsLoading(true);
-
-    // Unwrap the thunk result and stop the spinner after a successful toggle.
-    dispatch(actLikeToggle(id))
-      .unwrap()
-      .then(() => setIsLoading(false))
-      .catch(() => setIsLoading(false));
+    if (isAuthenticated) {
+      if (!isLoading) {
+        setIsLoading(true);
+        // Unwrap the thunk result and stop the spinner after a successful toggle.
+        dispatch(actLikeToggle(id))
+          .unwrap()
+          .then(() => setIsLoading(false))
+          .catch(() => setIsLoading(false));
+      }
+    } else {
+      setShowModal(true);
+    }
   };
   // Show the product details and its add-to-cart button.
   return (
-    <div className={product}>
-      <div className={productImg}>
-        <img src={img} alt={title} />
-        <button
-          type="button"
-          className={wishlistBtn}
-          aria-label={
-            isLiked
-              ? `Remove ${title} from wishlist`
-              : `Add ${title} to wishlist`
-          }
-          onClick={likeToggleHandler}
-          disabled={isLoading}
+    <>
+      <Modal show={showModal} onHide={() => setShowModal(false)}>
+        <Modal.Header closeButton>
+          <Modal.Title>Login Required</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          You need to login first to add this item to your wishlist.
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowModal(false)}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={() => navigate("/login")}>
+            Login
+          </Button>
+        </Modal.Footer>
+      </Modal>
+      <div className={product}>
+        <div className={productImg}>
+          <img src={img} alt={title} />
+          <button
+            type="button"
+            className={wishlistBtn}
+            aria-label={
+              isLiked
+                ? `Remove ${title} from wishlist`
+                : `Add ${title} to wishlist`
+            }
+            onClick={likeToggleHandler}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <Spinner animation="border" size="sm" variant="primary" />
+            ) : isLiked ? (
+              <LikeFill />
+            ) : (
+              <Like />
+            )}
+          </button>
+        </div>
+        <h2>{title}</h2>
+        <h3>{price.toFixed(2)} EGP</h3>
+        <p className={maximumNotice}>
+          {quantityReachedToMax
+            ? "Maximum limit reached"
+            : `You can add ${currentRemainingQuantity} more`}
+        </p>
+        <Button
+          className={addToCartBtn}
+          onClick={handleAddToCart}
+          disabled={isBtnDisabled || quantityReachedToMax}
         >
-          {isLoading ? (
-            <Spinner animation="border" size="sm" variant="primary" />
-          ) : isLiked ? (
-            <LikeFill />
+          {isBtnDisabled ? (
+            <>
+              <Spinner animation="border" size="sm" />
+              Adding...
+            </>
           ) : (
-            <Like />
+            "Add to cart"
           )}
-        </button>
+        </Button>
       </div>
-      <h2>{title}</h2>
-      <h3>{price.toFixed(2)} EGP</h3>
-      <p className={maximumNotice}>
-        {quantityReachedToMax
-          ? "Maximum limit reached"
-          : `You can add ${currentRemainingQuantity} more`}
-      </p>
-      <Button
-        className={addToCartBtn}
-        onClick={handleAddToCart}
-        disabled={isBtnDisabled || quantityReachedToMax}
-      >
-        {isBtnDisabled ? (
-          <>
-            <Spinner animation="border" size="sm" />
-            Adding...
-          </>
-        ) : (
-          "Add to cart"
-        )}
-      </Button>
-    </div>
+    </>
   );
 };
 

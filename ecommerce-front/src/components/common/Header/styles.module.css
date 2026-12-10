@@ -139,6 +139,52 @@
   transform: translateY(-1px);
 }
 
+.accountDropdown :global(.dropdown-toggle) {
+  max-width: 240px;
+  overflow: hidden;
+  color: var(--velora-text-main) !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 8px 12px !important;
+  border-radius: var(--velora-radius-md);
+  transition: var(--velora-transition);
+}
+
+.accountDropdown :global(.dropdown-toggle:hover),
+.accountDropdown :global(.dropdown-toggle:focus) {
+  background-color: var(--velora-surface-subtle);
+}
+
+.accountDropdown :global(.dropdown-menu) {
+  min-width: 190px;
+  margin-top: 8px;
+  padding: 6px;
+  border: 1px solid var(--velora-border-light);
+  border-radius: var(--velora-radius-md);
+  box-shadow: var(--velora-shadow-lg);
+}
+
+.accountDropdown :global(.dropdown-item) {
+  padding: 9px 12px;
+  border-radius: var(--velora-radius-sm);
+  color: var(--velora-text-secondary);
+  font-size: 0.9rem;
+  transition: var(--velora-transition);
+}
+
+.accountDropdown :global(.dropdown-item:hover),
+.accountDropdown :global(.dropdown-item:focus),
+.accountDropdown :global(.dropdown-item.active) {
+  color: var(--velora-dark);
+  background-color: var(--velora-surface-subtle);
+}
+
+.accountDropdown :global(.dropdown-divider) {
+  border-color: var(--velora-border-light);
+}
+
 .basketWrapper {
   display: flex;
   align-items: center;
@@ -189,6 +235,19 @@
   .authNav {
     width: 100%;
     gap: 8px;
+  }
+
+  .accountDropdown {
+    width: 100%;
+  }
+
+  .accountDropdown :global(.dropdown-toggle) {
+    max-width: 100%;
+  }
+
+  .accountDropdown :global(.dropdown-menu) {
+    width: 100%;
+    margin-top: 4px;
   }
 
   .registerLink {

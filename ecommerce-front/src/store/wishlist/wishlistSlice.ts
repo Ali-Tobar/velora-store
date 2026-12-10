@@ -3,6 +3,7 @@ import type { TLoading, TProduct } from "@customTypes/index";
 import { isString } from "@customTypes/index";
 import actLikeToggle from "./act/actLikeToggle";
 import actGetWishlist from "./act/actGetWishlist";
+import { authLogout } from "@store/auth/authSlice";
 interface IWishlistState {
   itemsId: number[];
   productsFullInfo: TProduct[];
@@ -54,7 +55,15 @@ const wishlistSlice = createSlice({
     // Save the fetched wishlist products for the page to display.
     builder.addCase(actGetWishlist.fulfilled, (state, action) => {
       state.loading = "succeeded";
-      state.productsFullInfo = action.payload;
+
+      if (action.payload.dataType === "productsFullInfo") {
+        state.productsFullInfo = action.payload.data as TProduct[];
+      } else if (action.payload.dataType === "ProductIds") {
+        state.itemsId = action.payload.data as number[];
+      } else {
+        state.productsFullInfo = [];
+        state.itemsId = [];
+      }
     });
     // Save the error only when the thunk returned a readable message.
     builder.addCase(actGetWishlist.rejected, (state, action) => {
@@ -62,6 +71,10 @@ const wishlistSlice = createSlice({
       if (isString(action.payload)) {
         state.error = action.payload;
       }
+    });
+    builder.addCase(authLogout, (state) => {
+      state.itemsId = [];
+      state.productsFullInfo = [];
     });
   },
 });
