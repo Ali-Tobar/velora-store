@@ -1,11 +1,20 @@
+const fs = require("node:fs");
 const path = require("node:path");
 const jsonServer = require("json-server");
 const auth = require("json-server-auth");
 
-// Render injects PORT at runtime; 5005 is used for local development.
+// Render/Vercel inject PORT at runtime; 5005 is used for local development.
 const PORT = process.env.PORT || 5005;
-// Always load the database from this folder, regardless of the process cwd.
-const dbFile = path.join(__dirname, "db.json");
+
+// Vercel's filesystem is read-only, so mirror db.json to /tmp on cold start.
+// Locally we keep reading the database straight from this folder.
+const localDbFile = path.join(__dirname, "db.json");
+const isVercel = Boolean(process.env.VERCEL);
+const dbFile = isVercel ? "/tmp/db.json" : localDbFile;
+
+if (isVercel && !fs.existsSync(dbFile)) {
+  fs.copyFileSync(localDbFile, dbFile);
+}
 
 const server = jsonServer.create();
 const router = jsonServer.router(dbFile);
@@ -96,6 +105,10 @@ server.use((req, res, next) => {
 
 server.use(router);
 
-server.listen(PORT, () => {
-  console.log(`Velora mock API running at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Velora mock API running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = server;
