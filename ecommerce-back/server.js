@@ -2,9 +2,10 @@ const path = require("node:path");
 const jsonServer = require("json-server");
 const auth = require("json-server-auth");
 
-const port = Number(process.env.PORT) || 5005;
-// Point DB_FILE at another file (for example a throwaway copy) when testing.
-const dbFile = path.resolve(__dirname, process.env.DB_FILE || "db.json");
+// Render injects PORT at runtime; 5005 is used for local development.
+const PORT = process.env.PORT || 5005;
+// Always load the database from this folder, regardless of the process cwd.
+const dbFile = path.join(__dirname, "db.json");
 
 const server = jsonServer.create();
 const router = jsonServer.router(dbFile);
@@ -12,6 +13,8 @@ const router = jsonServer.router(dbFile);
 // json-server-auth reads the lowdb instance from the app.
 server.db = router.db;
 
+// json-server's defaults enable CORS for every origin (with credentials), which
+// covers Vercel deployments and http://localhost:5173.
 server.use(jsonServer.defaults());
 server.use(jsonServer.bodyParser);
 
@@ -93,6 +96,6 @@ server.use((req, res, next) => {
 
 server.use(router);
 
-server.listen(port, () => {
-  console.log(`Velora mock API running at http://localhost:${port}`);
+server.listen(PORT, () => {
+  console.log(`Velora mock API running at http://localhost:${PORT}`);
 });

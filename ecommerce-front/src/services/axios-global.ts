@@ -2,8 +2,12 @@ import axios from "axios";
 import { store } from "@store/index";
 import { authLogout } from "@store/auth/authSlice";
 
-// Every request goes through the local mock API.
-axios.defaults.baseURL = "http://localhost:5005";
+// Vercel injects this at build time; local development uses the mock API.
+const API_URL: string =
+  import.meta.env.VITE_API_URL || "http://localhost:5005";
+
+// Remove any trailing slash so endpoints never resolve to `//products`.
+axios.defaults.baseURL = API_URL.replace(/\/+$/, "");
 
 // Send the saved session token so the API can check who owns the request.
 axios.interceptors.request.use((config) => {
