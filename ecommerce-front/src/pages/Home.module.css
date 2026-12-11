@@ -41,17 +41,25 @@
 }
 
 .heroBadge {
-  display: inline-block;
-  background-color: var(--velora-accent-subtle);
-  color: var(--velora-accent);
-  border: 1px solid var(--velora-accent-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Keep the Latin label LTR and optically centered despite letter-spacing. */
+  direction: ltr;
+  unicode-bidi: isolate;
+  background-color: var(--velora-accent);
+  color: #ffffff;
+  border: 1px solid var(--velora-accent);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-indent: 0.06em;
   text-transform: uppercase;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: var(--velora-radius-full);
   margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.22);
 }
 
 .heroTitle {

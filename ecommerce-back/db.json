@@ -10,7 +10,7 @@
       "id": 2,
       "title": "women",
       "prefix": "women",
-      "img": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+      "img": "https://images.pexels.com/photos/17305438/pexels-photo-17305438.jpeg?auto=compress&cs=tinysrgb&w=800"
     },
     {
       "id": 3,
@@ -28,7 +28,7 @@
       "id": 5,
       "title": "sport",
       "prefix": "sport",
-      "img": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80"
+      "img": "https://images.pexels.com/photos/6740821/pexels-photo-6740821.jpeg?auto=compress&cs=tinysrgb&w=800"
     }
   ],
   "products": [
@@ -77,7 +77,7 @@
       "title": "Ribbed Knit Midi Dress",
       "price": 750,
       "cat_prefix": "women",
-      "img": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/8536187/pexels-photo-8536187.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 5
     },
     {
@@ -85,7 +85,7 @@
       "title": "Oversized Trench Coat",
       "price": 1250,
       "cat_prefix": "women",
-      "img": "https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/5424917/pexels-photo-5424917.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 3
     },
     {
@@ -93,7 +93,7 @@
       "title": "Silk Satin Blouse",
       "price": 580,
       "cat_prefix": "women",
-      "img": "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/6044268/pexels-photo-6044268.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 5
     },
     {
@@ -101,7 +101,7 @@
       "title": "Wide-Leg Pleated Trousers",
       "price": 620,
       "cat_prefix": "women",
-      "img": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/6046228/pexels-photo-6046228.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 6
     },
     {
@@ -109,7 +109,7 @@
       "title": "Cropped Denim Jacket",
       "price": 690,
       "cat_prefix": "women",
-      "img": "https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/13662420/pexels-photo-13662420.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 4
     },
     {
@@ -197,7 +197,7 @@
       "title": "Seamless Athletic Performance Tee",
       "price": 380,
       "cat_prefix": "sport",
-      "img": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/16701780/pexels-photo-16701780.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 6
     },
     {
@@ -205,7 +205,7 @@
       "title": "High-Waist Compression Leggings",
       "price": 520,
       "cat_prefix": "sport",
-      "img": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/39457716/pexels-photo-39457716.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 5
     },
     {
@@ -213,7 +213,7 @@
       "title": "Lightweight Running Windbreaker",
       "price": 740,
       "cat_prefix": "sport",
-      "img": "https://images.unsplash.com/photo-1483721074573-56781361ee94?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/28758127/pexels-photo-28758127.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 4
     },
     {
@@ -221,7 +221,7 @@
       "title": "Pro Training Sweatshirt",
       "price": 590,
       "cat_prefix": "sport",
-      "img": "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/28758000/pexels-photo-28758000.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 6
     },
     {
@@ -229,7 +229,7 @@
       "title": "Flex Dry-Fit Workout Shorts",
       "price": 340,
       "cat_prefix": "sport",
-      "img": "https://images.unsplash.com/photo-1538805060514-97d9cc17730c?auto=format&fit=crop&w=800&q=80",
+      "img": "https://images.pexels.com/photos/39457546/pexels-photo-39457546.jpeg?auto=compress&cs=tinysrgb&w=800",
       "max": 7
     }
   ],
