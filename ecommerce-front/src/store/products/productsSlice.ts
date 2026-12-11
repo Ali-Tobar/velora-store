@@ -42,6 +42,9 @@ const productsSlice = createSlice({
     });
     // Save the error when the request fails.
     builder.addCase(actGetProductsByCatPrefix.rejected, (state, action) => {
+      // Changing categories cancels the previous request; that is not an error.
+      if (action.meta.aborted) return;
+
       state.loading = "failed";
       if (isString(action.payload)) {
         state.error = action.payload;

@@ -1,11 +1,13 @@
 import { ArrowRight } from "lucide-react";
 import { Col, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { GridList, Heading } from "@components/common";
 import { Category, Product } from "@components/ecommerce";
 import { Loading } from "@components/feedback";
 import type { TCategory, TProduct } from "@customTypes/index";
 import { useCategories, useFeaturedProducts } from "@hooks/index";
+import { fadeUp } from "@utilities/motion";
 import { VALUE_PROPOSITIONS } from "../data/storefrontContent";
 import styles from "./Home.module.css";
 
@@ -96,7 +98,13 @@ const Home = () => {
         </Row>
       </section>
 
-      <section className={styles.sectionBlock}>
+      <motion.section
+        className={styles.sectionBlock}
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+      >
         <Heading title="Shop by Category" />
         <Loading
           status={categoriesLoading}
@@ -108,11 +116,18 @@ const Home = () => {
             keyExtractor={(record) => record.id ?? record.prefix}
             renderItem={(record) => <Category {...record} />}
             emptyMessage="There are no categories"
+            layout="category"
           />
         </Loading>
-      </section>
+      </motion.section>
 
-      <section className={styles.sectionBlock}>
+      <motion.section
+        className={styles.sectionBlock}
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+      >
         <Heading title="Featured Products" />
         <Loading status={featuredLoading} error={featuredError} type="product">
           <GridList<TProduct>
@@ -127,9 +142,15 @@ const Home = () => {
             View All Categories
           </Link>
         </div>
-      </section>
+      </motion.section>
 
-      <section className={styles.sectionBlock}>
+      <motion.section
+        className={styles.sectionBlock}
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+      >
         <Heading title="Why Shop with Velora" />
         <Row className="g-4 mb-5">
           {VALUE_PROPOSITIONS.map(({ id, title, description, icon: Icon }) => (
@@ -171,7 +192,7 @@ const Home = () => {
             </Link>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 };

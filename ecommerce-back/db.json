@@ -233,16 +233,20 @@
       "max": 7
     }
   ],
+  "users": [
+    {
+      "id": 5,
+      "email": "demo@velora.store",
+      "password": "$2a$10$pESJwaTPMBuJvvMUcfPODuQliV1ot7dSMf2tqXcq6QtJwNtN74D4u",
+      "firstName": "Demo",
+      "lastName": "Shopper"
+    }
+  ],
   "wishlist": [
     {
       "userId": 5,
-      "productId": 1,
+      "productId": 8,
       "id": 1
-    },
-    {
-      "userId": 5,
-      "productId": 2,
-      "id": 2
     }
   ],
   "orders": [
@@ -308,6 +312,20 @@
       ],
       "subtotal": 1319,
       "id": 3
+    },
+    {
+      "userId": 5,
+      "items": [
+        {
+          "id": 2,
+          "title": "Slim Fit Oxford Shirt",
+          "price": 420,
+          "img": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80",
+          "quantity": 1
+        }
+      ],
+      "subtotal": 420,
+      "id": 4
     }
   ]
 }

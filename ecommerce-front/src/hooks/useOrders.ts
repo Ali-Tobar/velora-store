@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@store/hooks";
 import { actGetOrders, resetOrderStatus } from "@store/orders/ordersSlice";
-import type { TProduct } from "@customTypes/product.types";
+import type { TOrderProduct } from "@customTypes/order.types";
 
 const useOrders = () => {
   const dispatch = useAppDispatch();
@@ -10,7 +10,7 @@ const useOrders = () => {
   );
   const [showModal, setShowModal] = useState(false);
   // Keep the selected order items available while the details modal is open.
-  const [selectedProduct, setSelectedProduct] = useState<TProduct[]>([]);
+  const [selectedProduct, setSelectedProduct] = useState<TOrderProduct[]>([]);
 
   useEffect(() => {
     const promise = dispatch(actGetOrders());
@@ -23,7 +23,7 @@ const useOrders = () => {
   }, [dispatch]);
 
   // Keep the selected order's products open in the details modal.
-  const viewDetailsHandler = (products: TProduct[]) => {
+  const viewDetailsHandler = (products: TOrderProduct[]) => {
     setSelectedProduct(products);
     setShowModal(true);
   };

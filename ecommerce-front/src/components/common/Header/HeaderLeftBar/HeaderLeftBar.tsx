@@ -13,13 +13,13 @@ const HeaderLeftBar = () => {
   return (
     <div className={styles.basketWrapper}>
       <HeaderCounter
-        to="wishlist"
+        to="/wishlist"
         title="Wishlist"
         totalQuantity={wishlistTotalQuantity}
         svgIcon={<WishlistIcon title="wishlist" />}
       />
       <HeaderCounter
-        to="cart"
+        to="/cart"
         title="Cart"
         totalQuantity={cartTotalQuantity}
         svgIcon={<CartIcon title="cart" />}

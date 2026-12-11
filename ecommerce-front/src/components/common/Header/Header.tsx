@@ -4,6 +4,7 @@ import HeaderLeftBar from "./HeaderLeftBar/HeaderLeftBar";
 import styles from "./styles.module.css";
 import { useAppSelector, useAppDispatch } from "@store/hooks";
 import { authLogout } from "@store/auth/authSlice";
+import { clearCart } from "@store/cart/cartSlice";
 import { useEffect } from "react";
 import { actGetWishlist } from "@store/wishlist/wishlistSlice";
 const Header = () => {
@@ -55,10 +56,10 @@ const Header = () => {
               <Nav.Link as={NavLink} to="/" end className={styles.navLink}>
                 Home
               </Nav.Link>
-              <Nav.Link as={NavLink} to="Categories" className={styles.navLink}>
+              <Nav.Link as={NavLink} to="/categories" className={styles.navLink}>
                 Categories
               </Nav.Link>
-              <Nav.Link as={NavLink} to="about-us" className={styles.navLink}>
+              <Nav.Link as={NavLink} to="/about-us" className={styles.navLink}>
                 About
               </Nav.Link>
             </Nav>
@@ -70,14 +71,14 @@ const Header = () => {
                   <>
                     <Nav.Link
                       as={NavLink}
-                      to="login"
+                      to="/login"
                       className={styles.authLink}
                     >
                       Login
                     </Nav.Link>
                     <Nav.Link
                       as={NavLink}
-                      to="register"
+                      to="/register"
                       className={styles.registerLink}
                     >
                       Register
@@ -89,16 +90,21 @@ const Header = () => {
                     id="basic-nav-dropdown"
                     className={styles.accountDropdown}
                   >
-                    <NavDropdown.Item as={NavLink} to="profile" end>
+                    <NavDropdown.Item as={NavLink} to="/profile" end>
                       Profile
                     </NavDropdown.Item>
-                    <NavDropdown.Item>Orders</NavDropdown.Item>
+                    <NavDropdown.Item as={NavLink} to="/profile/orders">
+                      Orders
+                    </NavDropdown.Item>
                     <NavDropdown.Divider />
-                    {/* Logging out clears the session and takes the user home. */}
+                    {/* Logging out clears the session and cart, then takes the user home. */}
                     <NavDropdown.Item
                       as={NavLink}
                       to="/"
-                      onClick={() => dispatch(authLogout())}
+                      onClick={() => {
+                        dispatch(authLogout());
+                        dispatch(clearCart());
+                      }}
                     >
                       Logout
                     </NavDropdown.Item>

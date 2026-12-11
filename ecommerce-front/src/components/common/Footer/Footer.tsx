@@ -1,11 +1,19 @@
 import { Mail, RotateCcw, ShieldCheck, Truck } from "lucide-react";
 import { Col, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { fadeUp } from "@utilities/motion";
 import styles from "./styles.module.css";
 
 const Footer = () => {
   return (
-    <footer className={styles.footerContainer}>
+    <motion.footer
+      className={styles.footerContainer}
+      variants={fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.15 }}
+    >
       <div className={styles.footerTop}>
         <Row className="g-4">
           <Col lg={4} md={6} className={styles.brandColumn}>
@@ -19,10 +27,13 @@ const Footer = () => {
               Thoughtfully made everyday clothing crafted for comfort, clean
               fit, and lasting durability.
             </p>
-            <div className={styles.supportRow}>
+            <a
+              href="mailto:support@velora-store.com"
+              className={styles.supportRow}
+            >
               <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
               <span>support@velora-store.com</span>
-            </div>
+            </a>
           </Col>
 
           <Col lg={2} md={3} xs={6} className={styles.linkColumn}>
@@ -46,6 +57,11 @@ const Footer = () => {
               <li>
                 <Link to="/products/kids" className={styles.footerLink}>
                   Kids
+                </Link>
+              </li>
+              <li>
+                <Link to="/products/baby" className={styles.footerLink}>
+                  Baby
                 </Link>
               </li>
               <li>
@@ -138,7 +154,7 @@ const Footer = () => {
           </span>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };
 

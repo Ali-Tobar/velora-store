@@ -37,6 +37,9 @@ const categoriesSlice = createSlice({
     });
     // Save the error when the request fails.
     builder.addCase(actGetCategories.rejected, (state, action) => {
+      // Leaving the page cancels the request; that is not a real error.
+      if (action.meta.aborted) return;
+
       state.loading = "failed";
 
       if (isString(action.payload)) {

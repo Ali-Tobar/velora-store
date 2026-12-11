@@ -23,9 +23,10 @@ A fashion e-commerce storefront built with React 19, TypeScript, and Redux Toolk
   - Route-guarded `/profile` shell (`ProtectedRoute` + `ProfileLayout`) with `Account Info` (`/profile`) and `My Orders` (`/profile/orders`).
   - Order placement from the cart subtotal (`actPlaceOrder`) and an itemized `Product Details` modal inside `My Orders`.
 - **Loading & Error UX**
-  - Route-level code splitting with `React.lazy` and `Suspense` (`PageSuspenseFallback`).
+  - An inline, CSS-only boot splash in `index.html` paints before the JavaScript bundle and fades into a matching React loader after the first commit, so the first screen is never blank.
+  - Route-level code splitting with `React.lazy` and `Suspense` (`PageSuspenseFallback`, a branded CSS loader shared with `PersistGate`).
   - Custom SVG skeleton loaders (`CategorySkeleton`, `ProductSkeleton`, `CartSkeleton`, `TableSkeleton`) built with `react-content-loader`.
-  - Lottie state animations (`loading`, `empty`, `error`, `notFound`, `success`) and a React Router `errorElement` boundary (`Error.tsx`).
+  - Lottie state animations (`loading`, `empty`, `error`, `notFound`, `success`) and a lazy-loaded React Router `errorElement` boundary (`Error.tsx`).
 
 ---
 
@@ -36,7 +37,7 @@ A fashion e-commerce storefront built with React 19, TypeScript, and Redux Toolk
 | **Frontend Core** | React `19.3`, TypeScript `~6.0`, Vite `8.3`, `vite-tsconfig-paths`, `vite-plugin-svgr` |
 | **State & Persistence** | Redux Toolkit `2.14`, React-Redux `9.3`, `redux-persist` `6.0`, Axios `1.21` |
 | **Routing & Forms** | React Router DOM `7.18`, React Hook Form `7.92`, Zod `4.6`, `@hookform/resolvers` `7.0` |
-| **Styling & UI** | CSS Modules, Bootstrap `5.3`, React-Bootstrap `2.10`, `lucide-react` `1.89`, `react-content-loader` `7.1`, `lottie-react` `3.1` |
+| **Styling & UI** | CSS Modules, Bootstrap `5.3`, React-Bootstrap `2.10`, `lucide-react` `1.89`, `react-content-loader` `7.1`, `lottie-react` `3.1`, Framer Motion `15.0` |
 | **Mock Backend** | `json-server` `0.17.4`, `json-server-auth` `2.1.0` |
 
 ---
@@ -50,7 +51,13 @@ A fashion e-commerce storefront built with React 19, TypeScript, and Redux Toolk
 - **Custom Hooks & Separation of Concerns (`src/hooks/`):**
   Data fetching, derived state, and cleanup side effects live in dedicated hooks (`useCart`, `useCategories`, `useProducts`, `useFeaturedProducts`, `useWishlist`, `useOrders`, `useLogin`, `useRegister`, `useCheckEmailAvailability`), keeping page components focused on layout and rendering.
 - **Network Resilience & Type Safety:**
-  Centralized `axiosErrorHandler` with custom type guards (`isString`), client-side category caching (`if (records.length > 0) return`), state cleanup on unmount (`cleanUpProductsRecords`, `cleanWishlistProductsFullInfo`, `resetOrderStatus`), and `AbortSignal` request cancellation.
+  Centralized `axiosErrorHandler` that always normalizes API errors to a readable string, custom type guards (`isString`), client-side category caching (`if (records.length > 0) return`), state cleanup on unmount (`cleanUpProductsRecords`, `cleanWishlistProductsFullInfo`, `resetOrderStatus`), and `AbortSignal` request cancellation. Aborted requests are ignored by every slice so navigation never surfaces a false error, and TypeScript runs in `strict` mode in both the app and node configs.
+- **Session-Scoped API Access (`services/axios-global.ts`, `ecommerce-back/server.js`):**
+  An Axios interceptor attaches the persisted `accessToken` to every request and clears the session on `401`. The mock API applies json-server-auth guards, so wishlist and order reads/writes are limited to the JWT owner, catalog data is read-only, and the public `/check-email` route answers availability without exposing the protected `users` collection.
+- **Boot Hand-off & Perceived Performance (`index.html`, `src/main.tsx`):**
+  A static splash with inline critical styles renders before React and hands off to the same Velora loader used by `PersistGate` and `Suspense`, then fades out after the first commit. The error page is lazy-loaded so the Lottie player stays out of the entry chunk.
+- **Motion & Micro-interactions (`src/utilities/motion.ts`):**
+  `MotionConfig reducedMotion="user"` respects the operating system's motion preference. The UI uses only declarative basics — a short route fade in `MainLayout`, `whileInView` reveals on Home sections and the Footer, `whileHover`/`whileTap` on product and category cards, a staggered fade for cart items, and a spring pop on the checkout modal icon. No scroll-linked, layout, drag, or exit animations are used.
 - **Reusable Generic Components:**
   `<GridList<T>>` combines TypeScript generics, `keyExtractor`, and render props (`renderItem`) across categories, products, and wishlist grids; `<Input<TFieldValue>>` constrains `name` with `Path<TFieldValue>` and preserves `react-hook-form`'s `onBlur`.
 - **Scoped Styling:**
@@ -63,8 +70,9 @@ A fashion e-commerce storefront built with React 19, TypeScript, and Redux Toolk
 ```text
 velora-store/
 ├── ecommerce-back/
-│   ├── db.json                  # Seed data (categories, products, wishlist, orders, users)
-│   └── package.json             # json-server-auth script on port 5005
+│   ├── db.json                  # Seed data (categories, products, users, wishlist, orders)
+│   ├── server.js                # json-server-auth + route guards on port 5005
+│   └── package.json             # Starts the mock API with node server.js
 └── ecommerce-front/
     ├── index.html               # Google Fonts (Outfit & Plus Jakarta Sans)
     ├── package.json
@@ -93,19 +101,21 @@ velora-store/
 
 ## Mock API Endpoints (`json-server-auth`)
 
-All frontend requests use relative paths configured via `axios.defaults.baseURL = "http://localhost:5005"` in `ecommerce-front/src/services/axios-global.ts`.
+All frontend requests use relative paths configured via `axios.defaults.baseURL = "http://localhost:5005"` in `ecommerce-front/src/services/axios-global.ts`. An Axios request interceptor attaches `Authorization: Bearer <accessToken>` to every call, so private endpoints are scoped to the signed-in user.
 
-| Method | Endpoint | Usage |
-| --- | --- | --- |
-| `GET` | `/categories` | Fetch all store categories |
-| `GET` | `/products?cat_prefix=:prefix` | Fetch products filtered by category |
-| `GET` | `/products?_limit=8` | Fetch featured products for the home page |
-| `GET` | `/products?id=...` | Hydrate cart or wishlist items by product ID |
-| `GET` | `/wishlist?userId=:id` | Fetch wishlist entries or product IDs for a user |
-| `POST` / `DELETE` | `/wishlist` / `/wishlist/:id` | Toggle a product in the signed-in user's wishlist |
-| `GET` / `POST` | `/orders?userId=:id` / `/orders` | Fetch user order history and submit a new order |
-| `GET` | `/users?email=:email` | Check email availability during registration |
-| `POST` | `/register` / `/login` | Create an account and obtain `user` + `accessToken` |
+| Method | Endpoint | Access | Usage |
+| --- | --- | --- | --- |
+| `GET` | `/categories` | Public | Fetch all store categories |
+| `GET` | `/products?cat_prefix=:prefix` | Public | Fetch products filtered by category |
+| `GET` | `/products?_limit=8` | Public | Fetch featured products for the home page |
+| `GET` | `/products?id=...` | Public | Hydrate cart or wishlist items by product ID |
+| `GET` | `/check-email?email=:email` | Public | Check email availability (`{ available: boolean }`) |
+| `POST` | `/register` / `/login` | Public | Create an account or obtain `user` + `accessToken` |
+| `GET` | `/wishlist?userId=:id` | Token (owner only) | Fetch wishlist entries or product IDs for a user |
+| `POST` / `DELETE` | `/wishlist` / `/wishlist/:id` | Token (owner only) | Toggle a product in the signed-in user's wishlist |
+| `GET` / `POST` | `/orders?userId=:id` / `/orders` | Token (owner only) | Fetch user order history and submit a new order |
+
+`ecommerce-back/server.js` enables json-server-auth guards (`640` for wishlist/orders reads+writes, `600` for users, `444` read-only for catalog data) and blocks reads whose `userId` does not match the JWT subject. The `/check-email` endpoint exists so registration never needs to read the protected `users` collection.
 
 ---
 
@@ -131,6 +141,15 @@ npm start
 ```
 
 The mock server runs at `http://localhost:5005`.
+
+**Demo account** (seeded with two wishlist items and three past orders):
+
+```text
+email:    demo@velora.store
+password: Velora!2026
+```
+
+New accounts can be created from `/register`; passwords are bcrypt-hashed by `json-server-auth`, and only the demo user's hash is committed in `db.json`.
 
 ### 3. Start the Frontend (`ecommerce-front`)
 

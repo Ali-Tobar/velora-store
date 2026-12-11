@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 import type { RootState } from "@store/index";
-import type { TOrderItem } from "@customTypes/order.types";
+import type { TOrderItem, TOrderProduct } from "@customTypes/order.types";
 import { axiosErrorHandler } from "@utilities/index";
 
 const actPlaceOrder = createAsyncThunk(
@@ -12,12 +12,12 @@ const actPlaceOrder = createAsyncThunk(
     const { cart, auth } = getState() as RootState;
 
     // Combine each product's details with its quantity from the cart.
-    const orderItems = cart.productsFullInfo.map((el) => ({
-      id: el.id!,
+    const orderItems: TOrderProduct[] = cart.productsFullInfo.map((el) => ({
+      id: el.id,
       title: el.title,
       price: el.price,
       img: el.img,
-      quantity: cart.items[el.id!],
+      quantity: cart.items[el.id],
     }));
 
     try {

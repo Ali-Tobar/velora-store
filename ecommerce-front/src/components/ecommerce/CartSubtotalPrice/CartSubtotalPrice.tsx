@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Alert, Button, Modal, Spinner } from "react-bootstrap";
+import { ShieldCheck, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { useAppDispatch } from "@store/hooks";
 import { clearCartAfterPlaceOrder } from "@store/cart/cartSlice";
 import { actPlaceOrder } from "@store/orders/ordersSlice";
@@ -76,23 +78,59 @@ const CartSubtotalPrice = ({
         keyboard={!loading}
         onHide={modalHandler}
         show={showModal}
+        centered
+        aria-labelledby="confirm-order-title"
+        backdropClassName={styles.modalBackdrop}
+        dialogClassName={styles.confirmDialog}
+        contentClassName={styles.confirmContent}
       >
-        <Modal.Header closeButton={!loading}>
-          <Modal.Title>Confirm Order</Modal.Title>
+        <Modal.Header className={styles.modalHeader} closeButton={false}>
+          <Modal.Title className={styles.modalTitle} id="confirm-order-title">
+            Confirm Order
+          </Modal.Title>
+          <button
+            type="button"
+            className={styles.modalCloseIcon}
+            onClick={modalHandler}
+            disabled={loading}
+            aria-label="Close confirmation dialog"
+          >
+            <X size={16} strokeWidth={2} aria-hidden="true" />
+          </button>
         </Modal.Header>
-        <Modal.Body>
-          <p>Place your order for {subtotal.toFixed(2)} EGP?</p>
+        <Modal.Body className={styles.modalBody}>
+          <motion.span
+            className={styles.iconBadge}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+            aria-hidden="true"
+          >
+            <ShieldCheck size={24} strokeWidth={1.75} />
+          </motion.span>
+          <p className={styles.confirmText}>
+            Place your order for
+            <span className={styles.confirmAmount}>
+              {subtotal.toFixed(2)} EGP?
+            </span>
+          </p>
           {error && (
-            <Alert variant="danger" role="alert">
+            <Alert variant="danger" className={styles.errorAlert} role="alert">
               {error}
             </Alert>
           )}
         </Modal.Body>
-        <Modal.Footer>
-          <Button variant="secondary" onClick={modalHandler} disabled={loading}>
+        <Modal.Footer className={styles.modalFooter}>
+          <Button
+            className={styles.cancelBtn}
+            variant="secondary"
+            onClick={modalHandler}
+            disabled={loading}
+          >
             Cancel
           </Button>
           <Button
+            className={styles.confirmBtn}
             variant="primary"
             onClick={placeOrderHandler}
             disabled={loading}
@@ -100,7 +138,7 @@ const CartSubtotalPrice = ({
             {loading ? (
               <>
                 <Spinner animation="border" size="sm" aria-hidden="true" />
-                <span className="ms-2">Placing Order...</span>
+                <span>Placing Order...</span>
               </>
             ) : (
               "Confirm"

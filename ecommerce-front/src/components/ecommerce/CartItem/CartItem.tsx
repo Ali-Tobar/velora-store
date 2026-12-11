@@ -53,8 +53,15 @@ const CartItem = memo(
         </ProductInfo>
 
         <div className={cartItemSelection}>
-          <span className="d-block mb-1">Quantity</span>
-          <Form.Select value={quantity} onChange={changeQuantity}>
+          <Form.Label htmlFor={`quantity-${id}`} className="d-block mb-1">
+            Quantity
+          </Form.Label>
+          <Form.Select
+            id={`quantity-${id}`}
+            value={quantity}
+            onChange={changeQuantity}
+            aria-label={`Quantity for ${title}`}
+          >
             {renderOptions}
           </Form.Select>
         </div>

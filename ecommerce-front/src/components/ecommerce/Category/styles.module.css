@@ -17,13 +17,12 @@
   border-radius: var(--velora-radius-lg);
   overflow: hidden;
   box-shadow: var(--velora-shadow-xs);
-  transition: var(--velora-transition);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   display: flex;
   flex-direction: column;
 }
 
 .category:hover {
-  transform: translateY(-4px);
   border-color: var(--velora-border-hover);
   box-shadow: var(--velora-shadow-md);
 }

@@ -3,6 +3,7 @@ import type { TLoading, TOrderItem } from "@customTypes/index";
 import { isString } from "@customTypes/index";
 import actPlaceOrder from "./act/actPlaceOrder";
 import actGetOrders from "./act/actGetOrders";
+import { authLogout } from "@store/auth/authSlice";
 
 // Keep successful orders and the status of the latest order request.
 interface IOrdersState {
@@ -57,10 +58,19 @@ const ordersSlice = createSlice({
     });
     // Keep a readable error for the orders page to display.
     builder.addCase(actGetOrders.rejected, (state, action) => {
+      // The orders page cancels this request on unmount; ignore that.
+      if (action.meta.aborted) return;
+
       state.loading = "failed";
       if (isString(action.payload)) {
         state.error = action.payload;
       }
+    });
+    // Do not keep one user's order history in memory after they sign out.
+    builder.addCase(authLogout, (state) => {
+      state.orderList = [];
+      state.loading = "idle";
+      state.error = null;
     });
   },
 });

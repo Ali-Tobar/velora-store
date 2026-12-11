@@ -68,6 +68,9 @@ const wishlistSlice = createSlice({
     });
     // Save the error only when the thunk returned a readable message.
     builder.addCase(actGetWishlist.rejected, (state, action) => {
+      // The wishlist page cancels this request on unmount; ignore that.
+      if (action.meta.aborted) return;
+
       state.loading = "failed";
       if (isString(action.payload)) {
         state.error = action.payload;

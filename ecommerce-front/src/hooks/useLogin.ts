@@ -1,17 +1,29 @@
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@store/hooks";
 import { actAuthLogin, resetUI } from "@store/auth/authSlice";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signInSchema, type signInType } from "@validations/signInSchema";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
+// Set by ProtectedRoute when a guest is sent to the login page.
+type TLoginLocationState = {
+  from?: { pathname: string; search?: string; hash?: string };
+};
+
 const useLogin = () => {
   // Read the login state and prepare navigation for the user.
   const navigate = useNavigate();
+  const location = useLocation();
   const dispatch = useAppDispatch();
   const { loading, error, accessToken } = useAppSelector((state) => state.auth);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
+
+  // Send the user back to the page that required signing in, or to home.
+  const from = (location.state as TLoginLocationState | null)?.from;
+  const redirectTo = from?.pathname
+    ? `${from.pathname}${from.search ?? ""}${from.hash ?? ""}`
+    : "/";
 
   // Use Zod to validate the email and password as the user types.
   const {
@@ -28,11 +40,7 @@ const useLogin = () => {
     dispatch(actAuthLogin(data))
       .unwrap()
       .then(() => {
-        // Remove the temporary message before returning to the home page.
-        if (searchParams.get("message")) {
-          setSearchParams("");
-        }
-        navigate("/");
+        navigate(redirectTo, { replace: true });
       })
       .catch(() => {
         // The rejected action is reflected in the auth error state.
@@ -50,6 +58,7 @@ const useLogin = () => {
     loading,
     error,
     accessToken,
+    redirectTo,
     formErrors: errors,
     searchParams,
     register,
@@ -58,4 +67,4 @@ const useLogin = () => {
   };
 };
 
-export default useLogin
+export default useLogin;

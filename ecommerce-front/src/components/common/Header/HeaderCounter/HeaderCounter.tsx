@@ -1,6 +1,5 @@
 import { memo, useEffect, useRef, useState } from "react";
-
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import styles from "./styles.module.css";
 const { container, totalNum, pumpAnimate, iconWrapper } = styles;
 type HeaderCounterProps = {
@@ -15,12 +14,12 @@ const HeaderCounter = ({
   title,
   to,
 }: HeaderCounterProps) => {
-  const navigate = useNavigate();
   const [isAnimate, setIsAnimate] = useState(false);
   // Remember the first render so saved items do not animate on page load.
   const isFirstRender = useRef(true);
 
   const quantityStyle = `${totalNum} ${isAnimate ? pumpAnimate : ""}`;
+  const itemLabel = `${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}`;
 
   // Animate the cart count when it changes.
   useEffect(() => {
@@ -42,14 +41,13 @@ const HeaderCounter = ({
     };
   }, [totalQuantity]);
 
-  // Go to the cart page.
-  const handleRedirect = () => {
-    navigate(to);
-  };
-
-  // Show the basket icon and the current item count.
+  // Use a real link so the counter is reachable with the keyboard.
   return (
-    <div className={container} onClick={handleRedirect}>
+    <Link
+      to={to}
+      className={container}
+      aria-label={`${title}: ${itemLabel}`}
+    >
       <div className={iconWrapper}>
         {svgIcon}
         {totalQuantity > 0 && (
@@ -57,7 +55,7 @@ const HeaderCounter = ({
         )}
       </div>
       <h3>{title}</h3>
-    </div>
+    </Link>
   );
 };
 

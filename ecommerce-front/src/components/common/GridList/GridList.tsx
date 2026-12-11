@@ -11,6 +11,8 @@ type GridListProps<T> = {
   renderItem: (record: T) => ReactNode;
   // Use this message when the list is empty.
   emptyMessage?: string;
+  // Category cards stretch into one equal-width row on large screens.
+  layout?: "default" | "category";
 };
 
 const GridList = <T,>({
@@ -18,9 +20,12 @@ const GridList = <T,>({
   keyExtractor,
   renderItem,
   emptyMessage = "There are no records",
+  layout = "default",
 }: GridListProps<T>) => {
+  const isCategoryLayout = layout === "category";
+
   return (
-    <Row>
+    <Row className={isCategoryLayout ? "justify-content-center" : undefined}>
       {/* Show a message when there are no records. */}
       {records.length === 0 ? (
         <Col xs={12} className="text-center">
@@ -32,7 +37,8 @@ const GridList = <T,>({
           <Col
             key={keyExtractor(record)}
             xs={6}
-            md={3}
+            md={isCategoryLayout ? 4 : 3}
+            xl={isCategoryLayout ? true : undefined}
             className="d-flex justify-content-center mb-5 mt-2"
           >
             {renderItem(record)}

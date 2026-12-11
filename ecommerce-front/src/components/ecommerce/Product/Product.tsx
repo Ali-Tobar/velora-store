@@ -1,7 +1,9 @@
 import { memo, useEffect, useState } from "react";
 import { Button, Spinner, Modal } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import type { TProduct } from "@customTypes/product.types";
+import { EASE_OUT } from "@utilities/motion";
 import ProductInfo from "../ProductInfo/ProductInfo";
 import styles from "./styles.module.css";
 import { useAppDispatch } from "@store/hooks";
@@ -86,7 +88,13 @@ const Product = ({
           </Button>
         </Modal.Footer>
       </Modal>
-      <div className={product}>
+      <motion.div
+        className={product}
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: EASE_OUT }}
+        whileHover={{ y: -6 }}
+      >
         {/* ProductInfo provides shared details; its children hold product actions. */}
         <ProductInfo direction="column" img={img} price={price} title={title}>
           <button
@@ -128,7 +136,7 @@ const Product = ({
             )}
           </Button>
         </ProductInfo>
-      </div>
+      </motion.div>
     </>
   );
 };

@@ -6,21 +6,29 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  cursor: pointer;
   padding: 7px 14px;
   background-color: var(--velora-surface);
   border: 1px solid var(--velora-border);
   border-radius: var(--velora-radius-full);
   box-shadow: var(--velora-shadow-xs);
+  color: inherit;
+  text-decoration: none;
   transition: var(--velora-transition);
   user-select: none;
 }
 
 .container:hover {
+  color: inherit;
+  text-decoration: none;
   border-color: var(--velora-dark);
   background-color: var(--velora-surface-subtle);
   transform: translateY(-1px);
   box-shadow: var(--velora-shadow-sm);
+}
+
+.container:focus-visible {
+  outline: 2px solid var(--velora-accent);
+  outline-offset: 2px;
 }
 
 .container h3 {

@@ -4,13 +4,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf9f6" />
   <title>Velora | Modern Fashion Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* Critical boot styles: shown before the React bundle finishes loading. */
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background-color: #faf9f6;
+    }
+
+    #boot-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #faf9f6;
+      text-align: center;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #boot-loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .boot-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .boot-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background-color: #18181b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 34px -12px rgba(24, 24, 27, 0.45);
+      animation: boot-mark-pulse 2s ease-in-out infinite;
+    }
+
+    .boot-wordmark {
+      margin: 18px 0 0;
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-indent: 0.32em;
+      color: #18181b;
+    }
+
+    .boot-tagline {
+      margin: 8px 0 0;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #71717a;
+    }
+
+    .boot-bar {
+      position: relative;
+      width: 180px;
+      height: 2px;
+      margin-top: 26px;
+      overflow: hidden;
+      border-radius: 999px;
+      background-color: #eceae4;
+    }
+
+    .boot-bar-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 42%;
+      height: 100%;
+      border-radius: inherit;
+      background-color: #c2410c;
+      animation: boot-bar-slide 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    .boot-status {
+      margin: 12px 0 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: #71717a;
+    }
+
+    @keyframes boot-bar-slide {
+      0% {
+        transform: translateX(-110%);
+      }
+
+      100% {
+        transform: translateX(260%);
+      }
+    }
+
+    @keyframes boot-mark-pulse {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.04);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #boot-loader {
+        transition: none;
+      }
+
+      .boot-mark,
+      .boot-bar-fill {
+        animation: none;
+      }
+
+      .boot-bar-fill {
+        left: 29%;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div id="boot-loader" role="status" aria-live="polite">
+    <div class="boot-content">
+      <div class="boot-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 8L14 20L21 8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+      <p class="boot-wordmark">VELORA</p>
+      <p class="boot-tagline">Modern wardrobe essentials</p>
+      <div class="boot-bar" aria-hidden="true">
+        <span class="boot-bar-fill"></span>
+      </div>
+      <p class="boot-status">Preparing your store...</p>
+    </div>
+  </div>
+
+  <noscript>
+    <style>
+      #boot-loader {
+        display: none;
+      }
+    </style>
+    <p style="font-family: sans-serif; text-align: center; padding: 40px;">
+      Please enable JavaScript to continue to Velora.
+    </p>
+  </noscript>
+
   <!-- React renders the app here. -->
   <div id="root"></div>
   <!-- Load the TypeScript entry point for the app. -->

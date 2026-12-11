@@ -54,6 +54,173 @@
   border-color: var(--velora-accent) !important;
 }
 
+/* ==========================================================================
+   Confirm Order Modal
+   ========================================================================== */
+
+.modalBackdrop {
+  background-color: rgba(24, 24, 27, 0.38) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.confirmDialog {
+  max-width: 440px;
+}
+
+.confirmContent {
+  border: 1px solid var(--velora-border);
+  border-radius: var(--velora-radius-xl) !important;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -12px rgba(24, 24, 27, 0.3) !important;
+}
+
+.modalHeader {
+  padding: 20px 24px 0;
+  border-bottom: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modalTitle {
+  margin: 0;
+  padding-top: 4px;
+  font-family: var(--velora-font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--velora-dark);
+}
+
+.modalCloseIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--velora-radius-full);
+  border: 1px solid var(--velora-border);
+  background-color: var(--velora-bg);
+  color: var(--velora-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: var(--velora-transition);
+}
+
+.modalCloseIcon:hover:not(:disabled) {
+  background-color: var(--velora-dark);
+  border-color: var(--velora-dark);
+  color: #ffffff;
+}
+
+.modalCloseIcon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.modalBody {
+  padding: 18px 24px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.iconBadge {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--velora-accent);
+  background-color: var(--velora-accent-subtle);
+  border: 1px solid var(--velora-accent-border);
+  box-shadow: 0 0 0 6px rgba(194, 65, 12, 0.05);
+}
+
+.confirmText {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--velora-text-secondary);
+}
+
+.confirmAmount {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--velora-font-heading);
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--velora-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.errorAlert {
+  --bs-alert-bg: #fef2f2;
+  --bs-alert-border-color: #fecaca;
+  --bs-alert-color: #b91c1c;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  text-align: left;
+  border-radius: var(--velora-radius-md);
+}
+
+.modalFooter {
+  padding: 18px 24px 22px;
+  border-top: 1px solid var(--velora-border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cancelBtn {
+  flex: 1;
+  padding: 10px 18px !important;
+  background-color: var(--velora-surface) !important;
+  border: 1px solid var(--velora-border) !important;
+  border-radius: var(--velora-radius-md) !important;
+  color: var(--velora-dark) !important;
+  font-weight: 600 !important;
+  transition: var(--velora-transition) !important;
+}
+
+.cancelBtn:hover:not(:disabled) {
+  background-color: var(--velora-surface-subtle) !important;
+  border-color: var(--velora-dark) !important;
+}
+
+.confirmBtn {
+  flex: 1.3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px !important;
+  background-color: var(--velora-dark) !important;
+  border-color: var(--velora-dark) !important;
+  border-radius: var(--velora-radius-md) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  transition: var(--velora-transition) !important;
+}
+
+.confirmBtn:hover:not(:disabled) {
+  background-color: var(--velora-accent) !important;
+  border-color: var(--velora-accent) !important;
+}
+
+.cancelBtn:disabled,
+.confirmBtn:disabled {
+  opacity: 0.65;
+}
+
 @media (max-width: 575.98px) {
   .container {
     flex-wrap: wrap;
@@ -65,5 +232,32 @@
 
   .placeOrderBtn {
     margin-left: auto;
+  }
+
+  .confirmDialog {
+    max-width: calc(100% - 24px);
+  }
+
+  .modalHeader {
+    padding: 18px 20px 0;
+  }
+
+  .modalBody {
+    padding: 16px 20px 4px;
+  }
+
+  .confirmAmount {
+    font-size: 1.7rem;
+  }
+
+  .modalFooter {
+    flex-direction: column-reverse;
+    padding: 16px 20px 18px;
+  }
+
+  .cancelBtn,
+  .confirmBtn {
+    flex: none;
+    width: 100%;
   }
 }

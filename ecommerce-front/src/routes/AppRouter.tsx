@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import { PageSuspenseFallback } from "@components/feedback";
+import PageSuspenseFallback from "@components/feedback/PageSuspenseFallback/PageSuspenseFallback";
 
 // layouts and lazy loading
 const MainLayout = lazy(() => import("@layouts/MainLayout/MainLayout"));
@@ -18,7 +18,7 @@ const ProfileLayout = lazy(() => import("@layouts/ProfileLayout/ProfileLayout"))
 const Account = lazy(() => import("@pages/Account"));
 const Orders = lazy(() => import("@pages/Orders"));
 // page Error
-import Error from "@pages/Error";
+const Error = lazy(() => import("@pages/Error"));
 
 // Shared guard for routes that require a signed-in user.
 import ProtectedRoute from "@components/Auth/ProtectedRoute";
@@ -26,11 +26,15 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <Suspense fallback={<PageSuspenseFallback />}>
+      <Suspense fallback={<PageSuspenseFallback fullScreen />}>
         <MainLayout />
       </Suspense>
     ),
-    errorElement: <Error />,
+    errorElement: (
+      <Suspense fallback={<PageSuspenseFallback fullScreen />}>
+        <Error />
+      </Suspense>
+    ),
     children: [
       {
         index: true,

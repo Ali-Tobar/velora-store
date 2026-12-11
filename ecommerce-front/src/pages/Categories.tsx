@@ -16,6 +16,7 @@ const Categories = () => {
           keyExtractor={(record) => record.id ?? record.prefix}
           renderItem={(record) => <Category {...record} />}
           emptyMessage="There are no categories"
+          layout="category"
         />
       </Loading>
     </Container>

@@ -13,6 +13,7 @@ const Login = () => {
     loading,
     error,
     accessToken,
+    redirectTo,
     formErrors,
     searchParams,
     register,
@@ -22,7 +23,7 @@ const Login = () => {
 
   // Signed-in users do not need to see the login form.
   if (accessToken) {
-    return <Navigate replace to="/" />;
+    return <Navigate replace to={redirectTo} />;
   }
   return (
     <>

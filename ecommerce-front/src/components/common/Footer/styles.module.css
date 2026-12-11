@@ -1,26 +1,67 @@
 /* ==========================================================================
-   Velora Storefront Footer Styles
+   Velora Storefront Footer Styles (Dark Editorial Footer)
    ========================================================================== */
 
 .footerContainer {
+  position: relative;
+  overflow: hidden;
   margin-top: auto;
-  padding: 52px 36px 24px;
-  border: 1px solid var(--velora-border);
+  padding: 58px 48px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: none;
-  background-color: var(--velora-surface);
-  color: var(--velora-text-muted);
+  background:
+    radial-gradient(
+      circle at 82% 0%,
+      rgba(194, 65, 12, 0.24) 0%,
+      transparent 46%
+    ),
+    linear-gradient(155deg, #1c1c1f 0%, #111113 100%);
+  color: #d4d4d8;
   border-radius: var(--velora-radius-xl) var(--velora-radius-xl) 0 0;
-  box-shadow: var(--velora-shadow-md);
+  box-shadow: 0 -14px 40px rgba(24, 24, 27, 0.18);
+}
+
+/* Soft highlight on the top edge of the panel. */
+.footerContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+}
+
+/* Oversized wordmark used as a quiet background texture. */
+.footerContainer::after {
+  content: "VELORA";
+  position: absolute;
+  right: -12px;
+  bottom: -34px;
+  z-index: 0;
+  font-family: var(--velora-font-heading);
+  font-size: clamp(6rem, 15vw, 12rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+  user-select: none;
 }
 
 .footerTop {
-  padding-bottom: 36px;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 40px;
 }
 
 .brandColumn {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .brandLink {
@@ -32,13 +73,13 @@
 }
 
 .brandMark {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background-color: var(--velora-dark);
-  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #18181b;
   font-family: var(--velora-font-heading);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -48,22 +89,23 @@
 
 .brandLink:hover .brandMark {
   background-color: var(--velora-accent);
+  color: #ffffff;
 }
 
 .brandWordmark {
   font-family: var(--velora-font-heading);
-  font-size: 1.45rem;
+  font-size: 1.5rem;
   font-weight: 600;
-  color: var(--velora-dark);
+  color: #ffffff;
   letter-spacing: -0.02em;
 }
 
 .brandTagline {
   margin: 0;
-  max-width: 310px;
+  max-width: 330px;
   font-size: 0.9rem;
-  line-height: 1.65;
-  color: var(--velora-text-muted);
+  line-height: 1.7;
+  color: #a1a1aa;
 }
 
 .supportRow {
@@ -71,13 +113,26 @@
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 7px 12px;
+  padding: 9px 14px;
   border-radius: var(--velora-radius-full);
-  background-color: var(--velora-bg);
-  border: 1px solid var(--velora-border);
-  color: var(--velora-text-secondary);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e4e4e7;
   font-size: 0.825rem;
   font-weight: 500;
+  text-decoration: none;
+  transition: var(--velora-transition);
+}
+
+.supportRow svg {
+  color: #fb923c;
+  flex-shrink: 0;
+}
+
+.supportRow:hover {
+  color: #ffffff;
+  border-color: rgba(253, 186, 116, 0.55);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .linkColumn,
@@ -91,10 +146,21 @@
   margin: 0;
   font-family: var(--velora-font-heading);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--velora-dark);
+  letter-spacing: 0.12em;
+  color: #f4f4f5;
+}
+
+/* Small terracotta rule that anchors every column title. */
+.columnHeading::after {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-top: 10px;
+  border-radius: var(--velora-radius-full);
+  background-color: var(--velora-accent);
 }
 
 .linkList {
@@ -110,38 +176,46 @@
   display: inline-block;
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--velora-text-secondary);
+  color: #a1a1aa;
+  text-decoration: none;
   transition: var(--velora-transition);
 }
 
 .footerLink:hover {
-  color: var(--velora-accent);
-  transform: translateX(3px);
+  color: #ffffff;
+  transform: translateX(4px);
 }
 
 .perksList {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .perkItem {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border-radius: var(--velora-radius-md);
-  background-color: var(--velora-bg);
-  border: 1px solid var(--velora-border);
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: var(--velora-transition);
+}
+
+.perkItem:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(253, 186, 116, 0.35);
+  transform: translateY(-2px);
 }
 
 .perkIcon {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--velora-radius-sm);
-  background-color: var(--velora-accent-subtle);
-  border: 1px solid var(--velora-accent-border);
-  color: var(--velora-accent);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background-color: rgba(194, 65, 12, 0.16);
+  border: 1px solid rgba(194, 65, 12, 0.35);
+  color: #fb923c;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -152,20 +226,22 @@
   margin: 0;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--velora-dark);
+  color: #f4f4f5;
   line-height: 1.25;
 }
 
 .perkSub {
   margin: 2px 0 0;
   font-size: 0.775rem;
-  color: var(--velora-text-muted);
+  color: #a1a1aa;
   line-height: 1.3;
 }
 
 .footerBottom {
+  position: relative;
+  z-index: 1;
   padding-top: 22px;
-  border-top: 1px solid var(--velora-border);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -177,7 +253,7 @@
   margin: 0;
   font-size: 0.85rem;
   font-weight: 500;
-  color: var(--velora-text-muted);
+  color: #71717a;
 }
 
 .bottomBadges {
@@ -188,13 +264,37 @@
 }
 
 .bottomBadge {
-  font-size: 0.825rem;
+  font-size: 0.73rem;
   font-weight: 500;
-  color: var(--velora-text-muted);
+  letter-spacing: 0.02em;
+  color: #a1a1aa;
+  padding: 5px 12px;
+  border-radius: var(--velora-radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
 .bottomDot {
-  color: var(--velora-text-light);
+  color: #fb923c;
+}
+
+/* Keyboard focus stays visible on the dark surface. */
+.brandLink:focus-visible,
+.supportRow:focus-visible,
+.footerLink:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 991px) {
+  .footerContainer {
+    padding: 44px 30px 22px;
+  }
+
+  .brandTagline {
+    max-width: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -202,8 +302,20 @@
     padding: 36px 20px 20px;
   }
 
+  .footerContainer::after {
+    display: none;
+  }
+
   .footerBottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footerLink:hover,
+  .perkItem:hover,
+  .supportRow:hover {
+    transform: none;
   }
 }

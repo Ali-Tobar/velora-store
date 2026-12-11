@@ -4,7 +4,7 @@ import { Button, Modal, Table } from "react-bootstrap";
 import { Heading } from "@components/common";
 import { Loading, LottieHandler } from "@components/feedback";
 import useOrders from "@hooks/useOrders";
-import type { TProduct } from "@customTypes/index";
+import type { TOrderProduct } from "@customTypes/index";
 import styles from "./Orders.module.css";
 
 const formatCurrency = (amount: number) =>
@@ -26,7 +26,7 @@ const Orders = () => {
 
   const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
 
-  const openDetailsHandler = (orderId: number, items: TProduct[]) => {
+  const openDetailsHandler = (orderId: number, items: TOrderProduct[]) => {
     setSelectedOrderId(orderId);
     viewDetailsHandler(items);
   };

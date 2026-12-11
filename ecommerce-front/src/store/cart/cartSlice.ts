@@ -56,6 +56,11 @@ const cartSlice = createSlice({
       state.items = {};
       state.productsFullInfo = [];
     },
+    // Remove the previous user's cart when they sign out on a shared device.
+    clearCart: (state) => {
+      state.items = {};
+      state.productsFullInfo = [];
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(actGetProductsByItems.pending, (state) => {
@@ -67,6 +72,9 @@ const cartSlice = createSlice({
       state.productsFullInfo = action.payload;
     });
     builder.addCase(actGetProductsByItems.rejected, (state, action) => {
+      // The cart page cancels this request on unmount; ignore that rejection.
+      if (action.meta.aborted) return;
+
       state.loading = "failed";
       if (isString(action.payload)) {
         state.error = action.payload;
@@ -86,5 +94,6 @@ export const {
   cartItemRemove,
   cleanCartProductsFullInfo,
   clearCartAfterPlaceOrder,
+  clearCart,
 } = cartSlice.actions;
 export default cartSlice.reducer;
