@@ -48,9 +48,21 @@ module.exports = (req, res) => {
 
   const target = `/${routePath}${remainingQuery ? `?${remainingQuery}` : ""}`;
 
-  // json-server / json-server-auth read these, so overwrite both.
-  req.url = target;
-  req.originalUrl = target;
+  // json-server / json-server-auth read these, so overwrite both. Vercel wraps
+  // req.url / req.originalUrl as getter-only properties, so a plain assignment
+  // silently fails; redefine them with configurable descriptors instead.
+  Object.defineProperty(req, "url", {
+    value: target,
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+  Object.defineProperty(req, "originalUrl", {
+    value: target,
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
 
   return server(req, res);
 };
