@@ -1,32 +1,49 @@
 # Velora Store
 
-A fashion e-commerce storefront built with React 19, TypeScript, and Redux Toolkit, paired with a `json-server-auth` mock REST API. The API runs locally at `http://localhost:5005` and can also be deployed as a Vercel Serverless Function, where the read-only `db.json` is mirrored to `/tmp` per cold start. The project implements end-to-end catalog browsing, cart normalization, user-scoped wishlists, form validation, authentication, and order history tracking.
+Velora Store is a full-stack fashion e-commerce application: a React 19 + TypeScript storefront backed by a `json-server` / `json-server-auth` mock REST API. The frontend covers catalog browsing, a normalized cart, user-scoped wishlists, JWT authentication, a protected account dashboard, and order history. The backend enforces read-only catalog rules, ownership guards, and a public email-availability endpoint, and is deployed as a Vercel Serverless Function.
 
 ---
 
-## Features
+## Live Demo
+
+| Target | URL |
+| --- | --- |
+| **Storefront (`ecommerce-front`)** | https://velora-store-flame.vercel.app/ |
+| **Mock REST API (`ecommerce-back`)** | https://velora-store-api.vercel.app |
+| **Repository** | https://github.com/Ali-Tobar/velora-store |
+
+**Backend runtime note:** the live API runs `json-server` + `json-server-auth` on Vercel Serverless. Because the deployment filesystem is read-only, `server.js` mirrors the committed `db.json` into `/tmp/db.json` on cold start and hands that path to `jsonServer.router(...)`. Writes (new accounts, orders, wishlist changes) are applied to the in-memory lowdb instance backed by `/tmp`, so they persist while the serverless instance stays warm and reset on the next cold start. The seeded catalog and demo account always come from the committed `db.json`.
+
+---
+
+## Key Features
 
 - **Storefront & Catalog**
-  - Home page with an editorial hero banner, category grid, featured products (`_limit=8`), and value propositions (`src/pages/Home.tsx`).
-  - Category browsing (`/categories`) and category-filtered product listings (`/products/:prefix`) guarded by a React Router `loader` that validates alphabetic category prefixes.
-  - Brand story page (`/about-us`).
+  - Editorial home page with a hero (`2026 Collection`), `Shop by Category`, `Featured Products`, and `Why Shop with Velora` value propositions (`src/pages/Home.tsx`).
+  - Category browsing at `/categories` and category-filtered listings at `/products/:prefix`, protected by a React Router `loader` that rejects non-alphabetic prefixes.
+  - `About Velora` brand story page (`/about-us`) with the three brand pillars in `src/data/storefrontContent.ts`.
 - **Shopping Cart**
-  - Normalized cart state (`items: { [id: number]: number }`) for `O(1)` quantity lookups.
-  - Per-product `max` stock enforcement, `300ms` click debouncing on add-to-cart actions, live subtotal calculation, and `localStorage` persistence via `redux-persist`.
-- **Wishlist**
-  - User-scoped wishlist synced with the mock API via a `GET -> POST / DELETE` toggle flow (`actLikeToggle`).
-  - Per-card loading spinners with double-click protection, guest modal gate prompting sign-in, and two-step product hydration (`ProductIds` vs `productsFullInfo`).
+  - Normalized cart state (`items: { [id: number]: number }`) for constant-time quantity lookups.
+  - Per-product stock `max` enforcement via `itemQuantityAvailabilityCheckingSelector`, a `300ms` timer guard on add-to-cart, live subtotal calculation, and selective `localStorage` persistence.
+- **User-Scoped Wishlist**
+  - Optimistic per-card loading state with a double-click guard and a `GET -> POST / DELETE` toggle flow (`actLikeToggle`).
+  - Two-step hydration: `ProductIds` for header counts versus `productsFullInfo` for the wishlist grid (`actGetWishlist`), plus cleanup on unmount.
 - **Authentication & Form Validation**
-  - Registration (`/register`) and login (`/login`) flows powered by `react-hook-form`, `zod`, and `@hookform/resolvers`.
-  - Reusable generic `<Input<TFieldValues>>` component and real-time email availability checking on `onBlur` (`useCheckEmailAvailability`) with last-checked email caching.
-- **Account Dashboard & Orders**
-  - Route-guarded `/profile` shell (`ProtectedRoute` + `ProfileLayout`) with `Account Info` (`/profile`) and `My Orders` (`/profile/orders`).
-  - Order placement from the cart subtotal (`actPlaceOrder`) and an itemized `Product Details` modal inside `My Orders`.
-- **Loading & Error UX**
-  - An inline, CSS-only boot splash in `index.html` paints before the JavaScript bundle and fades into a matching React loader after the first commit, so the first screen is never blank.
-  - Route-level code splitting with `React.lazy` and `Suspense` (`PageSuspenseFallback`, a branded CSS loader shared with `PersistGate`).
-  - Custom SVG skeleton loaders (`CategorySkeleton`, `ProductSkeleton`, `CartSkeleton`, `TableSkeleton`) built with `react-content-loader`.
-  - Lottie state animations (`loading`, `empty`, `error`, `notFound`, `success`) and a lazy-loaded React Router `errorElement` boundary (`Error.tsx`).
+  - Register and login flows built on `React Hook Form` + `Zod` schemas (`signUpSchema`, `signInSchema`) resolved through `@hookform/resolvers`.
+  - Reusable generic `<Input<TFieldValue>>` bound with `Path<TFieldValue>`, and real-time `onBlur` email availability checks against `GET /check-email` (request cancellation included).
+  - JWT auth issued by `json-server-auth`; the token is attached by an Axios request interceptor and cleared on `401`.
+- **Protected Account Dashboard & Order History**
+  - `ProtectedRoute` redirects guests to `/login?message=login_required` while preserving the intended location.
+  - Nested `ProfileLayout` (`<Outlet/>`) hosting `Account Info` (`/profile`) and `My Orders` (`/profile/orders`), both lazily loaded.
+  - Orders render in a responsive table (`TableSkeleton` while loading), with an itemized order-details modal and a checkout confirmation modal from the cart subtotal.
+- **Loading, Error & Performance UX**
+  - Route-level code splitting with `React.lazy` + `Suspense` and a branded `PageSuspenseFallback` shared with `PersistGate`.
+  - Custom SVG skeletons (`CategorySkeleton`, `ProductSkeleton`, `CartSkeleton`, `TableSkeleton`) built on `react-content-loader`.
+  - `LottieHandler` feedback states (`loading`, `empty`, `error`, `notFound`, `success`), a lazy `errorElement` boundary, and `AbortSignal` cancellation that slices ignore so navigation never surfaces a false error.
+- **Velora Design System**
+  - CSS Modules + design tokens in `src/styles/global.css` for all component styling.
+  - `Outfit` headings and `Plus Jakarta Sans` body text, with a `.tabular-nums` utility for aligned prices and totals.
+  - `lucide-react` icons and a `MotionConfig reducedMotion="user"` wrapper for OS-level motion preferences.
 
 ---
 
@@ -34,37 +51,29 @@ A fashion e-commerce storefront built with React 19, TypeScript, and Redux Toolk
 
 | Layer | Technologies |
 | --- | --- |
-| **Frontend Core** | React `19.3`, TypeScript `~6.0`, Vite `8.3`, `vite-tsconfig-paths`, `vite-plugin-svgr` |
-| **State & Persistence** | Redux Toolkit `2.14`, React-Redux `9.3`, `redux-persist` `6.0`, Axios `1.21` |
-| **Routing & Forms** | React Router DOM `7.18`, React Hook Form `7.92`, Zod `4.6`, `@hookform/resolvers` `7.0` |
-| **Styling & UI** | CSS Modules, Bootstrap `5.3`, React-Bootstrap `2.10`, `lucide-react` `1.89`, `react-content-loader` `7.1`, `lottie-react` `3.1`, Framer Motion `15.0` |
-| **Mock Backend** | `json-server` `0.17.4`, `json-server-auth` `2.1.0` |
-| **Deployment** | Vercel (SPA frontend + serverless API, read-only DB mirrored to `/tmp`) |
+| **Frontend Core** | React `19.3.1`, React DOM `19.3.1`, TypeScript `~6.0.3`, Vite `^8.3.6`, `vite-tsconfig-paths`, `vite-plugin-svgr` |
+| **State & Persistence** | Redux Toolkit `^2.14.0`, React-Redux `^9.3.1`, `redux-persist` `^6.0.0`, Axios `^1.21.1` |
+| **Routing & Forms** | React Router DOM `^7.18.5`, React Hook Form `^7.92.0`, Zod `^4.6.7`, `@hookform/resolvers` `^7.0.9` |
+| **Styling & Icons** | CSS Modules, Bootstrap `^5.3.9`, React-Bootstrap `^2.10.10`, `lucide-react` `^1.89.0`, `framer-motion` `^15.0.2`, `lottie-react` `^3.1.2`, `react-content-loader` `^7.1.2` |
+| **Mock Backend & Auth** | `json-server` `^0.17.4`, `json-server-auth` `^2.1.0` |
+| **Deployment** | Vercel — Vite SPA (`ecommerce-front`) + `@vercel/node` function (`ecommerce-back`) with `/tmp/db.json` mirroring |
 
 ---
 
 ## Architecture & Engineering Decisions
 
 - **Feature-Sliced Redux Store & Selective Persistence (`src/store/index.ts`):**
-  Six independent slices (`auth`, `categories`, `products`, `cart`, `wishlist`, `orders`). `redux-persist` whitelists only `auth` (`user`, `accessToken`) and `cart` (`items`) so full product objects are never duplicated in `localStorage`.
+  Six slices (`auth`, `categories`, `products`, `cart`, `wishlist`, `orders`). `redux-persist` whitelists only `auth` (`user`, `accessToken`) and `cart` (`items`), so large product objects are never duplicated in `localStorage`.
 - **Memoization & Re-render Isolation:**
-  Uses `createSelector` (`getCartTotalQuantitySelector`) for derived cart counts, `React.memo` + `useCallback` across `CartItemList`, `Product`, and `Heading`, and isolated Redux subscriptions inside `HeaderLeftBar`.
+  `createSelector` derives cart totals and remaining stock; `React.memo` wraps `Product`, `CartItem`, `HeaderCounter`, and `Heading`; `useCallback` stabilizes cart handlers; `HeaderLeftBar` subscribes only to `wishlist.itemsId.length` and the cart total selector.
 - **Custom Hooks & Separation of Concerns (`src/hooks/`):**
-  Data fetching, derived state, and cleanup side effects live in dedicated hooks (`useCart`, `useCategories`, `useProducts`, `useFeaturedProducts`, `useWishlist`, `useOrders`, `useLogin`, `useRegister`, `useCheckEmailAvailability`), keeping page components focused on layout and rendering.
-- **Network Resilience & Type Safety:**
-  Centralized `axiosErrorHandler` that always normalizes API errors to a readable string, custom type guards (`isString`), client-side category caching (`if (records.length > 0) return`), state cleanup on unmount (`cleanUpProductsRecords`, `cleanWishlistProductsFullInfo`, `resetOrderStatus`), and `AbortSignal` request cancellation. Aborted requests are ignored by every slice so navigation never surfaces a false error, and TypeScript runs in `strict` mode in both the app and node configs.
+  Data fetching, derived state, and cleanup live in dedicated hooks — `useCart`, `useCategories`, `useProducts`, `useFeaturedProducts`, `useWishlist`, `useOrders`, `useLogin`, `useRegister`, `useCheckEmailAvailability` — keeping page components focused on layout and render props.
+- **Network Resilience & Strict Type Safety:**
+  `axiosErrorHandler` normalizes any thrown value into a readable message; `isString` is a custom type guard; `useCategories` short-circuits when records already exist; unmounts clear cached data (`cleanUpProductsRecords`, `cleanWishlistProductsFullInfo`, `resetOrderStatus`); every slice ignores `action.meta.aborted`. TypeScript runs in `strict` mode.
+- **Reusable Generic & Polymorphic Components:**
+  `<GridList<T>>` combines generics, `keyExtractor`, and a `renderItem` render prop across category, product, and wishlist grids. `<Input<TFieldValues>>` constrains `name` with `Path<TFieldValue>` and composes a custom `onBlur` with React Hook Form's handler. `<ProductInfo/>` supports `direction="row" | "column"` plus an optional `quantity` block, shared by product cards, cart rows, and order details.
 - **Session-Scoped API Access (`services/axios-global.ts`, `ecommerce-back/server.js`):**
-  An Axios interceptor attaches the persisted `accessToken` to every request and clears the session on `401`. The mock API applies json-server-auth guards, so wishlist and order reads/writes are limited to the JWT owner, catalog data is read-only, and the public `/check-email` route answers availability without exposing the protected `users` collection.
-- **Serverless-Ready API (`ecommerce-back/server.js`, `api/index.js`, `vercel.json`):**
-  `server.js` exports the configured Express app and only calls `server.listen(...)` when executed directly (`require.main === module`), so `npm start` still works locally while Vercel invokes the exported handler. When `process.env.VERCEL` is set, the read-only `db.json` is copied once to `/tmp/db.json` and that path is handed to `jsonServer.router(...)`; locally the router reads `__dirname/db.json`. `api/index.js` re-exports the app for Vercel, and `vercel.json` rewrites every request to `/api`.
-- **Boot Hand-off & Perceived Performance (`index.html`, `src/main.tsx`):**
-  A static splash with inline critical styles renders before React and hands off to the same Velora loader used by `PersistGate` and `Suspense`, then fades out after the first commit. The error page is lazy-loaded so the Lottie player stays out of the entry chunk.
-- **Motion & Micro-interactions (`src/utilities/motion.ts`):**
-  `MotionConfig reducedMotion="user"` respects the operating system's motion preference. The UI uses only declarative basics — a short route fade in `MainLayout`, `whileInView` reveals on Home sections and the Footer, `whileHover`/`whileTap` on product and category cards, a staggered fade for cart items, and a spring pop on the checkout modal icon. No scroll-linked, layout, drag, or exit animations are used.
-- **Reusable Generic Components:**
-  `<GridList<T>>` combines TypeScript generics, `keyExtractor`, and render props (`renderItem`) across categories, products, and wishlist grids; `<Input<TFieldValue>>` constrains `name` with `Path<TFieldValue>` and preserves `react-hook-form`'s `onBlur`.
-- **Scoped Styling:**
-  CSS Modules (`*.module.css`) paired with design tokens in `src/styles/global.css`, keeping component styling isolated with zero inline `style` attributes in application views.
+  A request interceptor adds `Authorization: Bearer <accessToken>`; a response interceptor dispatches `authLogout()` on `401`. The backend applies `json-server-auth` rules and a GET ownership guard so a signed-in user can only read their own wishlist/orders.
 
 ---
 
@@ -73,17 +82,16 @@ A fashion e-commerce storefront built with React 19, TypeScript, and Redux Toolk
 ```text
 velora-store/
 ├── ecommerce-back/
-│   ├── api/
-│   │   └── index.js             # Vercel serverless entry: exports server.js
-│   ├── db.json                  # Seed data (categories, products, users, wishlist, orders)
-│   ├── server.js                # json-server-auth + route guards; exports the app
-│   ├── vercel.json              # Rewrites all requests to /api
-│   └── package.json             # Starts the mock API with node server.js
+│   ├── db.json                  # Seed data: categories, products, users, wishlist, orders
+│   ├── server.js                # json-server-auth + /check-email + ownership guards; exports the app
+│   ├── vercel.json              # @vercel/node build of server.js with db.json included
+│   └── package.json             # npm start -> node server.js (port 5005)
 └── ecommerce-front/
-    ├── .env.example             # VITE_API_URL (defaults to localhost:5005)
-    ├── index.html               # Google Fonts (Outfit & Plus Jakarta Sans)
+    ├── .env.example             # VITE_API_URL=http://localhost:5005
+    ├── index.html               # Google Fonts (Outfit & Plus Jakarta Sans) + boot splash
     ├── package.json
     ├── vercel.json              # SPA rewrite to /index.html
+    ├── vite.config.ts
     └── src/
         ├── assets/              # Lottie JSON animations & SVG icons
         ├── components/
@@ -92,48 +100,66 @@ velora-store/
         │   ├── ecommerce/       # Category, Product, ProductInfo, CartItem, CartItemList, CartSubtotalPrice
         │   ├── feedback/        # Loading, LottieHandler, PageSuspenseFallback, skeletons
         │   └── forms/           # Generic Input component
-        ├── data/                # Static storefront copy & value propositions
+        ├── data/                # Static storefront copy, value propositions, brand pillars
         ├── hooks/               # Custom data & form hooks
         ├── layouts/             # MainLayout & ProfileLayout
         ├── pages/               # Home, Categories, Products, Cart, Wishlist, Login, Register, Account, Orders, AboutUs, Error
         ├── routes/              # AppRouter (lazy routes, loaders, protected routes)
-        ├── services/            # Global Axios baseURL configuration
+        ├── services/            # Global Axios baseURL + interceptors
         ├── store/               # auth, categories, products, cart, wishlist, orders slices & thunks
         ├── styles/              # global.css design tokens
         ├── types/               # Shared TypeScript types & type guards
-        ├── utilities/           # axiosErrorHandler
+        ├── utilities/           # axiosErrorHandler, motion helpers
         └── validations/         # Zod signInSchema & signUpSchema
 ```
 
 ---
 
-## Mock API Endpoints (`json-server-auth`)
+## Mock REST API & Access Rules
 
-All frontend requests use relative paths built on `axios.defaults.baseURL`, which is set from `VITE_API_URL` (falling back to `http://localhost:5005`) in `ecommerce-front/src/services/axios-global.ts`, with any trailing slash removed. An Axios request interceptor attaches `Authorization: Bearer <accessToken>` to every call, so private endpoints are scoped to the signed-in user; a `401` clears the persisted session.
+Frontend calls use relative paths on `axios.defaults.baseURL`, read from `VITE_API_URL` (falling back to `http://localhost:5005`) with trailing slashes stripped. The seeded database contains 5 categories (`men`, `women`, `kids`, `baby`, `sport`), 25 products, and one demo user with a wishlist entry and four orders.
 
 | Method | Endpoint | Access | Usage |
 | --- | --- | --- | --- |
-| `GET` | `/categories` | Public | Fetch all store categories |
-| `GET` | `/products?cat_prefix=:prefix` | Public | Fetch products filtered by category |
-| `GET` | `/products?_limit=8` | Public | Fetch featured products for the home page |
-| `GET` | `/products?id=...` | Public | Hydrate cart or wishlist items by product ID |
-| `GET` | `/check-email?email=:email` | Public | Check email availability (`{ available: boolean }`) |
-| `POST` | `/register` / `/login` | Public | Create an account or obtain `user` + `accessToken` |
-| `GET` | `/wishlist?userId=:id` | Token (owner only) | Fetch wishlist entries or product IDs for a user |
-| `POST` / `DELETE` | `/wishlist` / `/wishlist/:id` | Token (owner only) | Toggle a product in the signed-in user's wishlist |
-| `GET` / `POST` | `/orders?userId=:id` / `/orders` | Token (owner only) | Fetch user order history and submit a new order |
+| `GET` | `/categories` | Public | Fetch all categories |
+| `GET` | `/products?cat_prefix=:prefix` | Public | Filter products by category |
+| `GET` | `/products?_limit=8` | Public | Featured products on the home page |
+| `GET` | `/products?id=...` | Public | Hydrate cart / wishlist items by id |
+| `GET` | `/check-email?email=:email` | Public | `{ available: boolean }` without exposing `/users` |
+| `POST` | `/register` · `/login` | Public | Create an account or receive `user` + `accessToken` |
+| `GET` | `/wishlist?userId=:id` | Token (owner) | Read the signed-in user's wishlist |
+| `POST` / `DELETE` | `/wishlist` · `/wishlist/:id` | Token (owner) | Toggle a wishlist entry |
+| `GET` | `/orders?userId=:id` | Token (owner) | Read order history |
+| `POST` | `/orders` | Token (owner) | Submit an order |
 
-`ecommerce-back/server.js` enables json-server-auth guards (`640` for wishlist/orders reads+writes, `600` for users, `444` read-only for catalog data) and blocks reads whose `userId` does not match the JWT subject. The `/check-email` endpoint exists so registration never needs to read the protected `users` collection.
+`json-server-auth` rules in `server.js`:
+
+| Rule | Collections | Effect |
+| --- | --- | --- |
+| `444` | `products`, `categories` | Read-only; the storefront can never modify catalog data |
+| `640` | `wishlist`, `orders` | Reads require a token and a matching owner; writes must reference the token owner |
+| `600` | `users` | Protected collection; registration uses `/check-email` instead of reading users |
+
+The custom middleware after `auth` enforces ownership on `GET /wishlist` and `GET /orders`: it requires `req.claims`, rejects missing tokens with `401`, checks `record.userId` on `/wishlist/:id` / `/orders/:id` with `403`, and requires `req.query.userId` to equal the JWT subject for collection reads.
 
 ---
 
-## Getting Started
+## Deployment Architecture (Vercel Monorepo)
+
+The repository deploys as two independent Vercel projects from one repo:
+
+- **`ecommerce-front`** — a Vite SPA. `vercel.json` rewrites every route to `/index.html` so React Router deep links resolve after a refresh. `VITE_API_URL` is injected at build time and consumed by `src/services/axios-global.ts`; if it is unset, the client falls back to `http://localhost:5005`.
+- **`ecommerce-back`** — `vercel.json` uses `@vercel/node` to build `server.js` directly with `includeFiles: ["db.json"]`, and routes every request to `server.js` (`src: "/(.*)"` → `dest: "server.js"`). This preserves the original `req.url` (`/categories`, `/check-email?email=...`, `/products?...`) instead of rewriting through an intermediary function. On Vercel, `server.js` copies `db.json` to `/tmp/db.json` once per cold start; locally it reads `db.json` from its own directory.
+
+---
+
+## Getting Started (Local Development)
 
 ### Prerequisites
 
-- Node.js (v18+ recommended) and npm
+- Node.js 20+ and npm
 
-### 1. Clone the repository
+### 1. Clone
 
 ```bash
 git clone https://github.com/Ali-Tobar/velora-store.git
@@ -148,7 +174,7 @@ npm install
 npm start
 ```
 
-The mock server runs at `http://localhost:5005`.
+The API runs at `http://localhost:5005`.
 
 **Demo account** (seeded with one wishlist item and four past orders):
 
@@ -157,7 +183,7 @@ email:    demo@velora.store
 password: Velora!2026
 ```
 
-New accounts can be created from `/register`; passwords are bcrypt-hashed by `json-server-auth`, and only the demo user's hash is committed in `db.json`.
+New accounts can be created from `/register`. `json-server-auth` bcrypt-hashes passwords; only the demo user's hash is committed in `db.json`.
 
 ### 3. Start the Frontend (`ecommerce-front`)
 
@@ -166,7 +192,14 @@ In a second terminal:
 ```bash
 cd ecommerce-front
 npm install
+cp .env.example .env
 npm run dev
+```
+
+`ecommerce-front/.env`:
+
+```bash
+VITE_API_URL=http://localhost:5005
 ```
 
 The Vite dev server runs at `http://localhost:5173`.
@@ -174,32 +207,22 @@ The Vite dev server runs at `http://localhost:5173`.
 ### Available Frontend Scripts
 
 ```bash
-npm run dev      # Start Vite development server
-npm run build    # Type-check with tsc -b and build production bundle
-npm run lint     # Run ESLint across the frontend codebase
+npm run dev      # Start the Vite dev server
+npm run build    # Type-check with tsc -b and build the production bundle
+npm run lint     # Run ESLint across the frontend
 npm run preview  # Preview the production build locally
 ```
 
-### 4. Deploying to Vercel (optional)
-
-**Backend (`ecommerce-back`)** — create a Vercel project with `ecommerce-back` as the root directory. Vercel picks up `api/index.js` as the serverless handler and `vercel.json` rewrites every route to it. On the first invocation of each cold start, `server.js` copies `db.json` into `/tmp/db.json` because the deployment filesystem is read-only.
-
-> Writes (new users, orders, wishlist changes) are applied to an in-memory/lowdb store backed by `/tmp`, so they are **ephemeral** and reset on a new cold start. The seed catalog and demo account always come from the committed `db.json`.
-
-**Frontend (`ecommerce-front`)** — create a Vercel project with `ecommerce-front` as the root directory and set the `VITE_API_URL` environment variable to the deployed backend URL (e.g. `https://your-api.vercel.app`). Its `vercel.json` rewrites all routes to `/index.html` so React Router deep links work.
-
 ---
 
-## Current Scope & Future Roadmap
+## Roadmap & Author
 
-- **Current Scope:** `ecommerce-back` is a `json-server-auth` mock REST API that runs locally and can be deployed as a Vercel Serverless Function to prototype the complete frontend architecture, state persistence, authentication, and order flows. Serverless writes are ephemeral because the database is mirrored to `/tmp`.
-- **Planned Next Steps:**
-  - Replace the mock API with a production Node.js / Express / MongoDB backend and server-side JWT verification.
-  - Persist serverless data in an external database instead of the read-only filesystem.
-  - Add unit and integration tests using Vitest and React Testing Library for slices, custom hooks, and checkout flows.
+**Planned next steps**
 
----
+- Migrate `ecommerce-back` from `json-server` to a persistent `Node.js + Express + MongoDB` REST API with server-side JWT verification.
+- Persist serverless data in an external database instead of the read-only `/tmp` filesystem.
+- Add unit and integration tests with `Vitest` and `React Testing Library` for slices, hooks, and checkout flows.
 
-## Author
+**Author**
 
-- **Ali Tobar** — [GitHub](https://github.com/Ali-Tobar)
+Ali Tobar — https://github.com/Ali-Tobar
