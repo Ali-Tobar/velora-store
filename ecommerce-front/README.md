@@ -1,75 +1,49 @@
-# React + TypeScript + Vite
+# Velora Store — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + TypeScript + Vite storefront for the Velora e-commerce project.
 
-Currently, two official plugins are available:
+For the full project overview, architecture, API documentation, and backend setup, see the [root README](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Core:** React 19, TypeScript, Vite 8
+- **State:** Redux Toolkit, React-Redux, redux-persist, Axios
+- **Routing & Forms:** React Router DOM 7, React Hook Form, Zod
+- **Styling & UI:** CSS Modules, Bootstrap, React-Bootstrap, Framer Motion, lucide-react
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting Started
 
-## Expanding the ESLint configuration
+### Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js v18+ and npm
+- The Velora mock API running from [`../ecommerce-back`](../ecommerce-back) at `http://localhost:5005`
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Setup
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The Vite dev server runs at `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Environment
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+API calls read `VITE_API_URL`, falling back to `http://localhost:5005` when unset. Copy `.env.example` to `.env` and adjust it if the API runs elsewhere:
 
+```bash
+VITE_API_URL=http://localhost:5005
 ```
+
+## Scripts
+
+```bash
+npm run dev      # Start the Vite development server
+npm run build    # Type-check with tsc -b and build the production bundle
+npm run lint     # Run ESLint across the frontend codebase
+npm run preview  # Preview the production build locally
+```
+
+## Deployment
+
+Deploy this folder on Vercel with `ecommerce-front` as the project root, then set the `VITE_API_URL` environment variable to the deployed backend URL. The included `vercel.json` rewrites every route to `/index.html` so React Router deep links keep working.
